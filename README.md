@@ -128,8 +128,15 @@ sudo apt update
 sudo apt install proton-autogen
 ```
 
-### Debian / Ubuntu-based distributions (.deb package)
+### Debian 13 (Trixie) — Installation via PPA Ubuntu Noble
+```bash
+sudo add-apt-repository ppa:n3oray/proton-autogen
+sudo sed -i 's/trixie/noble/g' /etc/apt/sources.list.d/n3oray-ubuntu-proton-autogen-trixie.list
+sudo apt update
+sudo apt install proton-autogen
 
+```
+### Debian / Ubuntu — Installation via paquet DEB
 Download the latest `.deb` release from GitHub:
 ```bash
 sudo apt install ./proton-autogen_*.deb
