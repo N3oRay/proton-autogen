@@ -1,9 +1,10 @@
 #!/bin/bash
 set -e
 
-# Rafraîchir Nemo uniquement si disponible
-if command -v nemo >/dev/null 2>&1; then
-    nemo -q || true
+# Rafraîchir Nemo uniquement si une session graphique est disponible
+if command -v nemo >/dev/null 2>&1 && \
+   { [ -n "$DISPLAY" ] || [ -n "$WAYLAND_DISPLAY" ]; }; then
+    nemo -q >/dev/null 2>&1 || true
 fi
 
 exit 0
