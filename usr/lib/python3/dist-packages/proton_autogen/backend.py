@@ -16,6 +16,7 @@ from proton_autogen.utils.steam_appid import detect_steam_appid
 
 from proton_autogen.loader import save_game_config, load_game_config
 from proton_autogen.auto_register import ensure_game_config
+from proton_autogen.utils.steam_games import steam_launch_from_env
 from proton_autogen import core as _core
 from proton_autogen.core import (
     DEBUG,
@@ -145,7 +146,12 @@ def run(exe_path: str, launch_mode="proton", prefix_mode="main", progress=None, 
         # Premier lancement : sans fichier de config, `run` équivaut à `add`
         # (voir auto_register.py). Une config existante est utilisée telle quelle.
         if config is None:
-            config = ensure_game_config(exe_path, prefix_mode)
+            if from_steam:
+                # Lancé par Steam : le jeu est enregistré avec le type « Steam ».
+                config = ensure_game_config(
+                    exe_path, prefix_mode, steam=steam_launch_from_env())
+            else:
+                config = ensure_game_config(exe_path, prefix_mode)
 
         progress.update(25, tr("loading_game_configuration"))
 
@@ -715,7 +721,7 @@ def list_programs_ux(lang: str = "en"):
         else:
             exe_type = detect_exe_type(exe)
 
-        result.append({
+        entry = {
             "name": config.get("name", exe.split("/")[-1]),
             "path": exe,
             "config_path": config.get("config_path"),
@@ -740,7 +746,16 @@ def list_programs_ux(lang: str = "en"):
             "badges": badges,
             "app_id": app_id,
             "protondb": protondb,
-        })
+        }
+
+        # Type « Steam » (jeu enregistré depuis un lancement Steam) : clés présentes
+        # uniquement pour ces jeux, le dictionnaire des autres est inchangé.
+        if config.get("source"):
+            entry["source"] = config["source"]
+        if config.get("steam"):
+            entry["steam"] = config["steam"]
+
+        result.append(entry)
 
     return result
 

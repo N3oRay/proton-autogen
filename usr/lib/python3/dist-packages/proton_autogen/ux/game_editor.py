@@ -11,6 +11,7 @@ from proton_autogen.backend import save_game_config
 from proton_autogen.backend import find_all_protons
 from proton_autogen.ux.desc import set_tooltip
 from proton_autogen.editor import list_prefixes_ux
+from proton_autogen.ux.widgets.steam_badge import is_steam_game, make_steam_icon, steam_prefix
 from proton_autogen.profiles.init import VALID_PROFILES
 from proton_autogen.i18n import tr
 from proton_autogen.utils.gamescope import resolve_scaler, resolve_upscaler
@@ -178,6 +179,12 @@ class GameEditor(Gtk.Window):
         root.append(self.notebook)
 
         # -------------------------
+        # TYPE STEAM (lecture seule, jeux enregistrés depuis Steam)
+        # -------------------------
+        if is_steam_game(self.game):
+            page_prefs.append(self._build_steam_type_row())
+
+        # -------------------------
         # PROFILE SELECT
         # -------------------------
         self.profile = Gtk.DropDown.new_from_strings(self.profile_model)
@@ -219,6 +226,10 @@ class GameEditor(Gtk.Window):
         if current_prefix in self.prefix_model:
             self.prefix.set_selected(self.prefix_model.index(current_prefix))
         page_prefs.append(self._row("Prefix", self.prefix))
+
+        # Prefix Steam : fourni par Steam, affiché sous « Prefix » (lecture seule)
+        if is_steam_game(self.game):
+            page_prefs.append(self._build_steam_prefix_row())
 
         # -------------------------
         # STEAM APP ID + PROTONDB (même ligne)
@@ -1347,6 +1358,35 @@ class GameEditor(Gtk.Window):
     # -------------------------
     # UI HELPERS
     # -------------------------
+    def _build_steam_type_row(self):
+        """« Type : [icône] Steam » : jeu enregistré depuis un lancement Steam."""
+        box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
+        box.set_valign(Gtk.Align.CENTER)
+        box.append(make_steam_icon(16))
+        box.append(Gtk.Label(label=tr("game_type_steam"), xalign=0))
+        return self._row(tr("game_type"), box)
+
+    def _build_steam_prefix_row(self):
+        """« Prefix Steam » : chemin fourni par Steam, JAMAIS modifiable.
+
+        Gtk.Entry non éditable (et non Gtk.Label) : le chemin reste
+        sélectionnable et copiable. Il n'est pas relu à l'enregistrement :
+        la configuration conserve la valeur reçue de Steam."""
+        path = steam_prefix(self.game)
+        entry = Gtk.Entry()
+        entry.set_editable(False)
+        entry.set_hexpand(True)
+        entry.set_text(path or "—")
+        # Le chemin peut dépasser la largeur du champ : il est repris en entier
+        # dans l'info-bulle.
+        tooltip = tr("steam_prefix_tooltip")
+        entry.set_tooltip_text(f"{tooltip}\n{path}" if path else tooltip)
+        entry.add_css_class("dim-label")      # grisé : se voit comme non modifiable
+        entry.add_css_class("steam-prefix-readonly")
+        entry.set_name("steam-prefix")
+        self.steam_prefix_entry = entry
+        return self._row("Prefix Steam", entry)
+
     def _row(self, label_text, widget):
 
         row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)

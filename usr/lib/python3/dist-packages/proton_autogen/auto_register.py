@@ -13,10 +13,17 @@ depuis l'UX) se comporte ainsi :
 Le préfixe enregistré est celui que ce lancement utilise (main par défaut,
 ou celui de --ps / --pa / --pc) : l'enregistrement ne change donc pas la
 façon dont le programme s'exécute.
+
+Lancement depuis Steam (`steam` renseigné, voir utils/steam_games.py) : le jeu
+est enregistré avec le type « Steam » (nom officiel, AppID, préfixe Steam).
+Les programmes auxiliaires que Steam lance aussi (redistribuables VC++,
+DirectX...) ne sont pas enregistrés. Une configuration existante n'est jamais
+modifiée.
 """
 import os
 
 from proton_autogen.loader import load_game_config
+from proton_autogen.utils import steam_games
 from proton_autogen.utils.logger import StructuredLogger
 
 logger = StructuredLogger("proton-autogen.auto_register")
@@ -24,12 +31,14 @@ logger = StructuredLogger("proton-autogen.auto_register")
 REGISTERED_EXT = (".exe", ".msi", ".bat", ".lnk")
 
 
-def ensure_game_config(exe_path: str, prefix_mode: str = "main"):
+def ensure_game_config(exe_path: str, prefix_mode: str = "main", steam=None):
     """Retourne la configuration du programme, en la créant si elle manque.
 
     Retourne None quand rien n'a été créé (type de fichier non pris en charge
     ou échec) : l'appelant lance alors le programme comme avant. Ne lève
     jamais d'exception : lancer le programme passe avant l'ajout.
+
+    steam: contexte Steam du lancement (steam_games.SteamLaunch) ou None.
     """
     try:
         existing = load_game_config(exe_path)
@@ -38,6 +47,13 @@ def ensure_game_config(exe_path: str, prefix_mode: str = "main"):
 
         if not exe_path.lower().endswith(REGISTERED_EXT) or not os.path.isfile(exe_path):
             return None
+
+        extra = None
+        if steam is not None:
+            if not steam_games.should_register(exe_path, steam):
+                logger.info("Steam helper program not registered: %s", exe_path)
+                return None
+            extra = steam_games.build_record_extra(exe_path, steam)
 
         # Imports différés : editor et core chargent beaucoup de modules.
         from proton_autogen.core import get_prefix_path
@@ -49,11 +65,12 @@ def ensure_game_config(exe_path: str, prefix_mode: str = "main"):
             "path": prefix_path,
         }
 
-        add_game_ux(exe_path, prefix=prefix)
+        add_game_ux(exe_path, prefix=prefix, extra=extra)
         config = load_game_config(exe_path)
         if config is not None:
             logger.info(
-                "Configuration created for %s (prefix: %s)", exe_path, prefix["name"]
+                "Configuration created for %s (prefix: %s%s)", exe_path, prefix["name"],
+                ", type: Steam" if extra else "",
             )
         return config
 

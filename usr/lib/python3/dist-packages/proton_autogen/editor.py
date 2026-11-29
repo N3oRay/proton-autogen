@@ -194,7 +194,7 @@ def find_existing_prefix_for_game(exe_path: str):
 
 # add game for UX
 
-def add_game_ux(exe_path: str, prefix=None, proton=None):
+def add_game_ux(exe_path: str, prefix=None, proton=None, extra=None):
     """
     Add game from GTK UI.
     No terminal interaction.
@@ -203,6 +203,9 @@ def add_game_ux(exe_path: str, prefix=None, proton=None):
     lors d'un import en masse pour éviter de rescanner le disque à chaque
     jeu. Si None (comportement par défaut, inchangé), find_proton() est
     appelé comme avant.
+
+    extra: clés ajoutées à la configuration créée (ex. type « Steam », voir
+    utils/steam_games.py). Un dict imbriqué est fusionné, le reste remplace.
     """
 
     exe_path = os.path.abspath(exe_path)
@@ -301,6 +304,12 @@ def add_game_ux(exe_path: str, prefix=None, proton=None):
             "DXVK_ASYNC": "1"
         }
     }
+
+    for key, value in (extra or {}).items():
+        if isinstance(value, dict) and isinstance(config.get(key), dict):
+            config[key].update(value)
+        else:
+            config[key] = value
 
 
     with open(config_path, "w", encoding="utf-8") as f:

@@ -6,6 +6,10 @@ from gi.repository import Gtk, Gdk, Pango, GObject, Gio
 from proton_autogen.stats import get_game_badges
 from proton_autogen.i18n import tr, set_language
 from proton_autogen.ux.icon_manager import load_game_icon
+from proton_autogen.ux.widgets.steam_badge import (
+    BADGE_TYPE as STEAM_BADGE_TYPE, is_steam_game, make_steam_icon,
+    steam_type_text, with_steam_badge,
+)
 from proton_autogen.ux.widgets.game_more_menu import (
     ACTION_EXPORT_BOTTLES, ACTION_EXPORT_LUTRIS, ACTION_OPEN_FOLDER, ACTION_REMOVE,
     build_more_menu, make_more_button,
@@ -274,12 +278,16 @@ class GameList(Gtk.Box):
                 "css": ["badge-protondb"],
             })
 
-        return badges
+        # Jeu enregistré depuis Steam : icône Steam en tête des badges.
+        return with_steam_badge(badges, game)
 
     # -------------------------
     # BADGES
     # -------------------------
     def _create_badge(self, b, game=None):
+        if b.get("type") == STEAM_BADGE_TYPE:
+            return make_steam_icon()
+
         label_text = b.get("label", "")
         label = Gtk.Label(label=label_text)
         label.add_css_class("badge")
@@ -357,7 +365,10 @@ class GameList(Gtk.Box):
         profile = game.get("exe_type", "auto")
         proton = game.get("proton", "")
         proton_name = proton.split("/")[-1] if proton else "default"
-        return f"Profile: {profile} | Proton: {proton_name}"
+        text = f"Profile: {profile} | Proton: {proton_name}"
+        if is_steam_game(game):
+            text = f"{steam_type_text()} | {text}"
+        return text
 
     def _format_subtitle_options(self, game):
         # Fix: game.get("prefix") peut valoir None (pas seulement absent)

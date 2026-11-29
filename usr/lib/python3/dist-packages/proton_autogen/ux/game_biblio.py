@@ -41,6 +41,9 @@ from proton_autogen.i18n import tr
 from proton_autogen.ux import cover_manager
 from proton_autogen.ux.game_grid import GameGrid
 from proton_autogen.ux.icon_manager import load_game_icon
+from proton_autogen.ux.widgets.steam_badge import (
+    ICON_SIZE_COVER, is_steam_game, make_steam_icon,
+)
 
 
 # Largeur de jaquette au premier affichage (le zoom Ctrl +/- l'ajuste ensuite
@@ -90,6 +93,13 @@ _CSS = """
     background-color: rgba(0, 0, 0, 0.55);
     border-radius: 999px;
     padding: 1px 6px;
+    margin: 6px;
+}
+
+.game-biblio-steam {
+    background-color: rgba(0, 0, 0, 0.55);
+    border-radius: 999px;
+    padding: 3px;
     margin: 6px;
 }
 
@@ -232,6 +242,13 @@ class GameBiblio(GameGrid):
         star.set_visible(False)
         overlay.add_overlay(star)
 
+        # Icône Steam en haut à gauche (jeux enregistrés depuis Steam), visible au bind.
+        steam_icon = make_steam_icon(ICON_SIZE_COVER, css_class="game-biblio-steam")
+        steam_icon.set_halign(Gtk.Align.START)
+        steam_icon.set_valign(Gtk.Align.START)
+        steam_icon.set_visible(False)
+        overlay.add_overlay(steam_icon)
+
         button.set_child(overlay)
         card.append(button)
 
@@ -247,6 +264,7 @@ class GameBiblio(GameGrid):
         card.cover_picture = picture
         card.cover_placeholder = placeholder
         card.cover_star = star
+        card.cover_steam = steam_icon
         card.cover_key = None   # clé de la jaquette attendue (anti-recyclage)
 
         # Clic gauche / Entrée / Espace = lancement.
@@ -281,6 +299,7 @@ class GameBiblio(GameGrid):
         game_name = game.get("name", "Unknown")
         card.title_label.set_text(game_name)
         card.cover_star.set_visible(bool(game.get("favorite")))
+        card.cover_steam.set_visible(is_steam_game(game))
 
         card.icon_holder.update_property(
             [Gtk.AccessibleProperty.LABEL],

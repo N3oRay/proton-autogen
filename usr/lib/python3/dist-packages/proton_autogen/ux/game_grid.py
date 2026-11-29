@@ -9,6 +9,9 @@ from gi.repository import Gtk, Gdk, Gio, GObject, GLib, Pango, Graphene
 
 from proton_autogen.stats import get_game_badges
 from proton_autogen.i18n import tr, set_language
+from proton_autogen.ux.widgets.steam_badge import (
+    BADGE_TYPE as STEAM_BADGE_TYPE, make_steam_icon, with_steam_badge,
+)
 from proton_autogen.ux.widgets.game_more_menu import (
     ACTION_EXPORT_BOTTLES, ACTION_EXPORT_LUTRIS, ACTION_OPEN_FOLDER, ACTION_REMOVE,
     build_more_menu, make_more_button,
@@ -589,7 +592,8 @@ class GameGrid(Gtk.Box):
                 "css": ["badge-protondb"],
             })
 
-        return badges
+        # Jeu enregistré depuis Steam : icône Steam en tête des badges.
+        return with_steam_badge(badges, game)
 
     # =============================================================
     # FACTORY - UNBIND
@@ -835,6 +839,9 @@ class GameGrid(Gtk.Box):
     # =============================================================
 
     def _create_badge(self, badge, game=None):
+        if badge.get("type") == STEAM_BADGE_TYPE:
+            return make_steam_icon()
+
         label = Gtk.Label(
             label=badge.get("label", "")
         )

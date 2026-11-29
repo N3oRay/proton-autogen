@@ -72,3 +72,29 @@ always ask for confirmation. It uses exactly the same code as the two commands.
 * The installed wrapper is ignored by Proton detection (`--list-protons`,
   automatic selection), and refuses to run if it is ever called recursively.
 * Only Proton launch mode forwards the program arguments.
+
+## Games launched from Steam in the library
+
+The first time Steam launches a game through Proton-Autogen, the game is added to the
+library with the type **Steam**. Nothing is done if the game is already in the library:
+an existing configuration is never modified.
+
+What is recorded (`source: "steam"` in the game configuration):
+
+| Field | Value |
+|-------|-------|
+| name | the Steam name of the game (`appmanifest_<appid>.acf`), else the install folder name |
+| Steam AppID | `SteamAppId` (also used for the ProtonDB badge) |
+| Prefix Steam | `STEAM_COMPAT_DATA_PATH`, i.e. `…/steamapps/compatdata/<appid>` |
+| everything else | a normal Proton-Autogen configuration (Proton, **Prefix**, features…) |
+
+Programs that Steam runs through the same tool but that are not the game (VC++ / DirectX /
+.NET redistributables, installers, anything outside the game's install folder) are **not**
+registered.
+
+Display: Steam games get the Steam icon in the list, the grid and the covers view, and
+`Type: Steam` in the list. In **Edit**, *Type* and **Prefix Steam** (read-only, under *Prefix*)
+are shown; every other option stays editable.
+
+The game still runs with its Proton-Autogen **Prefix**, whoever launches it (Steam or
+Proton-Autogen): **Prefix Steam** only tells where Steam keeps its own prefix for the game.
