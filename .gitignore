@@ -6,6 +6,7 @@ debian/proton-autogen/
 debian/files
 pkg/
 src/
+.venv/
 **/back/*
 *.pkg.tar.zst
 *.pkg.tar.zst.sig
