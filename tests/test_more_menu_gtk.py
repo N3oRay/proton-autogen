@@ -21,6 +21,7 @@ try:
 except (ValueError, ImportError):  # pragma: no cover - GTK4 absent
     pytest.skip("GTK 4 indisponible", allow_module_level=True)
 
+from conftest import create_test_application
 from proton_autogen.i18n import tr
 from proton_autogen.utils import bottles_export as be
 
@@ -294,9 +295,7 @@ def host(ux, bottles_env):
     class Host(ux["bottles"].DashboardBottlesMixin, Gtk.ApplicationWindow):
         pass
 
-    app = Gtk.Application(application_id="io.github.test.morebottles",
-                          flags=Gio.ApplicationFlags.NON_UNIQUE)
-    app.register(None)
+    app = create_test_application("io.github.test.morebottles")
     h = Host(application=app)
     h.toast = FakeToast()
     h.present()
@@ -433,9 +432,7 @@ def actions_host(ux, tmp_path, monkeypatch):
     class Host(actions.DashboardActionsMixin, Gtk.ApplicationWindow):
         pass
 
-    app = Gtk.Application(application_id="io.github.test.openfolder",
-                          flags=Gio.ApplicationFlags.NON_UNIQUE)
-    app.register(None)
+    app = create_test_application("io.github.test.openfolder")
     h = Host(application=app)
     h.toast = FakeToast()
     h.present()

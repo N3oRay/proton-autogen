@@ -1,6 +1,15 @@
 proton-autogen (3.4.8) noble; urgency=medium
 
   * Thanks to all users and contributors for their continued support, feedback and bug reports.
+  * Added Steam integration with automatic game detection and prefix identification.
+  * Added the ability to export games to Bottles and Lutris.
+  * Added a context menu with options to open the game folder or remove games from the library.
+  * Improved the library (grid and list views, Steam badges).
+  * Added support for system themes.
+  * Improved configuration management and error handling for exports.
+  * Strengthened automated testing.
+  * Improved installation process and compatibility with Debian 13.
+
   * ❤️ Support ProtonPlus
   * Support: ProtonPlus and help us keep the project growing! Every contribution makes a difference.
 

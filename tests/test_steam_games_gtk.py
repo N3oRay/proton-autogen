@@ -20,6 +20,7 @@ try:
 except (ValueError, ImportError):  # pragma: no cover - GTK4 absent
     pytest.skip("GTK 4 indisponible", allow_module_level=True)
 
+from conftest import create_test_application
 from proton_autogen import auto_register, backend, core, editor, loader
 from proton_autogen.i18n import tr
 from proton_autogen.utils import steam_games as sg
@@ -56,9 +57,15 @@ def ux(display):
         "editor": importlib.import_module("proton_autogen.ux.game_editor"),
     }
     yield modules
+
     for top in list(Gtk.Window.list_toplevels()):
+        app = top.get_application() if hasattr(top, "get_application") else None
         top.destroy()
+        if app is not None and app.is_registered():
+            app.unregister()
+
     pump()
+
     for name in UX_MODULES:
         sys.modules.pop(name, None)
 
@@ -268,9 +275,7 @@ def stored_games(tmp_path, monkeypatch):
 
 
 def open_editor(ux, game):
-    app = Gtk.Application(application_id="io.github.test.steamedit",
-                          flags=Gio.ApplicationFlags.NON_UNIQUE)
-    app.register(None)
+    app = create_test_application("io.github.test.steamedit")
     win = ux["editor"].GameEditor(app, game, "en")
     win.present()
     pump(0.4)
