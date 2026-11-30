@@ -59,10 +59,7 @@ def ux(display):
     yield modules
 
     for top in list(Gtk.Window.list_toplevels()):
-        app = top.get_application() if hasattr(top, "get_application") else None
         top.destroy()
-        if app is not None and app.is_registered():
-            app.unregister()
 
     pump()
 

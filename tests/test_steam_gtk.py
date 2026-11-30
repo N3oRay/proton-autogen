@@ -22,6 +22,7 @@ try:
 except (ValueError, ImportError):  # pragma: no cover - GTK4 absent
     pytest.skip("GTK 4 indisponible", allow_module_level=True)
 
+from conftest import create_test_application
 from proton_autogen import steam_compat as sc
 from proton_autogen.i18n import tr
 
@@ -130,9 +131,7 @@ def app_and_host(real_ux, display, steam_home):
     class Host(steam.DashboardSteamMixin, Gtk.ApplicationWindow):
         pass
 
-    app = Gtk.Application(application_id="io.github.test.steamconfig",
-                          flags=Gio.ApplicationFlags.NON_UNIQUE)
-    app.register(None)
+    app = create_test_application("io.github.test.steamconfig")
     steam.register_steam_action(app)
     host = Host(application=app)
     host.status = Gtk.Label()  # barre d'état du tableau de bord
