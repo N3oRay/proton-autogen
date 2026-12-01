@@ -6,6 +6,8 @@ debian/proton-autogen/
 debian/files
 pkg/
 src/
+# Métadonnées Python générées
+*.egg-info/
 .venv/
 **/back/*
 *.pkg.tar.zst
