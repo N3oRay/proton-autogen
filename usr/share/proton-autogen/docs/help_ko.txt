@@ -1,0 +1,113 @@
+PROTON-AUTOGEN - 도움말
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+사용법
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+proton-autogen <실행파일.exe>
+proton-autogen run <실행파일.exe>
+proton-autogen add <실행파일.exe>
+proton-autogen edit <실행파일.exe>
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+INFОРМА션
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+--ux GTK4  기반의 사용자 인터페이스
+--v        버전 표시
+--about    Proton-Autogen에 대한 정보
+--help     도움말 표시
+--help-env 환경 변수에 대한 도움말
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+시스템 전용 프리픽스
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEAM_COMPAT_DATA_PATH
+
+--pc      사용자 지정된 프리픽스
+--pa      자동으로 생성되는 프리픽스 (하나의 프로그램마다)
+--ps      공유 프리픽스
+
+기본적으로는 'main'로 설정됩니다.
+main 프리픽스는 사용자들이 일반적인 사용을 위해 권장됩니다.
+특정한 경우에는 다음의 경우 사용됩니다.
+
+    Steam 플랫폼에서 Visual C++ 또는 DirectX 등의 런타임 설치
+    시스템 보호 또는 안전을 위한 프로그램
+    Windows 등록表 수정에 사용되는 프로그램
+    Steam 플랫폼에서 실행되는 redistribuables 및 설치 프로그램
+
+--pa를 사용하여 각 프로그램의 자�립적인 프리픽스를 생성합니다.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEAM
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+proton-autogen install-steam        Steam 플랫폼에서 Proton-Autogen를 설치
+proton-autogen uninstall-steam      Steam 플랫폼에서 Proton-Autogen을 제거
+(Steam 플랫폼의 설정 메뉴에서 '설정' -> 'Steam' -> Proton-Autogen를 선택)
+
+설치된 후, Steam에서 게임의 설정 메뉴에서 Proton-Autogen를 선택하면 Steam에서 게임을 실행합니다.
+
+프로ton-Autogen이 어떤 프리픽스를 사용하는지 확인하려면 Steam의 설정 메뉴에서 '설정' -> 'Steam' -> '장비' -> '플랫폼' -> 'Steam' -> '실행'에서 확인하실 수 있습니다.
+
+Steam에서 실행되는 게임:
+
+    Steam에서 시작된 게임은 'Steam' 타입으로 등록됩니다 (Steam 아이콘; 이름, AppID 제공된 Steam).
+    이미 있는 게임은 설정이 변경되지 않습니다.
+    Visual C++ 또는 DirectX 등의 설치 프로그램은 Steam에서 실행되지 않습니다.
+    Steam에서 실행되는 redistribuables 및 설치 프로그램은 추가되지 않습니다.
+    Steam에서 실행된 게임이 Steam 플랫폼에서 처음 실행될 때 'Steam' 타입으로 등록됩니다. 이 작업을 수행하지 않으면 'Gamescope'를 사용하지 않을 수 있습니다. Gamescope를 사용하려면 'Steam' 타입으로 등록된 게임을 제거하고 Steam에서 재실행합니다. 그 후 'Gamescope'의 설정 메뉴에서 재설정을 해야 합니다.
+    Steam에서 'Steam' 타입으로 등록된 게임의 프리픽스를 변경하시려면 'Steam' 타입으로 등록된 게임의 '프리픽스'를 변경해주세요.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+프로필
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+--json-profile 프로필을 JSON 형식으로 내보냅니다.
+--profile dx11 사용할 프로필을 지정합니다.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+DISCOVER
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+--list-protons Proton 버전을 검색합니다.
+--list-programs 등록된 프로그램을 검색합니다.
+--proton-paths Proton가 찾는 경로를 보여줍니다.
+--diag 디agnostics를 실행합니다.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+실행
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+proton-autogen game.exe
+proton-autogen run game.exe
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+옵션
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+--debug 디버그 모드를 활성화합니다.
+--verbose 세부 모드를 활성화합니다.
+--mangohud FPS 및 성능 정보를 표시합니다.
+--gamemode 성능을 최적화합니다.
+--gamescope Gamescope를 사용합니다.
+--wine Wine를 강제로 사용합니다.
+--proton Proton을 강제로 사용합니다.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+예시
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+proton-autogen game.exe
+proton-autogen game.exe --gamemode --mangohud --gamescope
+Gamescope 내장
+
+proton-autogen game.exe --gamescope
+Gamescope 명시적으로 사용 (활용성 높은 설정)
+
+gamescope -f -W 1280 -H 1024 -- proton-autogen game.exe
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+노트
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+    자동으로 최적의 Proton 버전을 선택합니다.
+    Wine가 비available 시 자동으로 Wine를 선택합니다.
+    기본적으로 Steam 플랫폼에서 가장 적합한 backend를 선택합니다.
+    이 변수들은 테스트와 디agnostics에서 유용합니다.
+    Steam 플랫폼에서 설정 메뉴에서 '설정' -> 'Steam' -> '장비' -> '플랫폼' -> 'Steam' -> '실행'에서 확인하실 수 있습니다.
+
+변수를 사용하려면 Steam플랫폼에서 설정 메뉴에서 '설정' -> 'Steam' -> '장비' -> '플랫폼' -> 'Steam' -> '실행'에서 확인하실 수 있습니다.
