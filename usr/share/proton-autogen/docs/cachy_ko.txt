@@ -1,0 +1,42 @@
+Proton-CachyOS 설치 프로cedure
+사전 준비
+
+먼저, CachyOS Hello를 실행하세요.
+
+CachyOS Hello에 들어가서:
+
+    Apps / Tweaks 메뉴를 클릭하세요.
+    Proton-CachyOS 설치 패키지를 클릭하세요.
+
+Proton-CachyOS, Steam, MangoHud, Gamescope, Heroic Games Launcher, Lutris, Vulkan 필요한 라이브러리를 자동으로 설치합니다.
+
+확인:
+
+    Steam이 열리지 않은 상태로 닫습니다.
+    Steam을 열고.
+    Apps / Settings / Compatibility에서 Proton-CachyOS가 사용 중인지 확인하세요.
+
+방법 1 – CachyOS Hello 사용 (추천)
+
+이 방식은 가장 간단하며 CachyOS의 Hello를 이용하여 Proton-CachyOS를 설치하는 것이 가장 좋습니다.
+
+    CachyOS Hello를 실행하세요.
+    Apps / Tweaks 메뉴를 클릭하세요.
+    Proton-CachyOS 설치 패키지를 클릭하세요.
+
+방법 2 – Pacman 사용
+
+만약 직접 패키지를 설치하고 싶다면 Pacman를 사용하세요.
+
+Proton-CachyOS와 Proton-CachyOS-SLR를 모두 설치하려면 다음을 실행하세요:
+
+sudo pacman -S cachyos-gaming-meta
+sudo pacman -S cachyos-gaming-applications
+
+Proton-CachyOS-SLR (Steam Linux Runtime)를 설치하려면 아래를 실행하세요:
+
+sudo pacman -S proton-cachyos-slr
+
+주의사항:
+
+Proton-CachyOS-SLR (Steam Linux Runtime)는 Proton-CachyOS보다 더 잘 작동하는 버전입니다.
