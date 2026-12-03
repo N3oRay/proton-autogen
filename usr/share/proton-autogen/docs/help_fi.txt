@@ -40,6 +40,28 @@ Sovelluskohtainen prefix on suositeltavaa seuraavissa tapauksissa:
 Käytä --pa-valitsinta luodaksesi automaattisesti eristetyn prefixin sovellukselle.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEAM
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+proton-autogen install-steam     Asenna Proton-Autogen Steamin yhteensopivuustyökaluksi
+proton-autogen uninstall-steam   Poista se Steamista
+(myös valikossa ”Steam-asetukset”)
+
+Valitse asennuksen jälkeen Proton-Autogen pelin Steam-ominaisuuksista (Yhteensopivuus). Steam käynnistää tämän jälkeen pelin Proton-Autogenin kautta.
+
+Mitä prefixiä käytetään?
+
+Peli suoritetaan aina sen asetuksissa määritetyllä Proton-Autogen-prefixillä (”Prefix” kohdassa ”Muokkaa”, oletuksena ”main”) riippumatta siitä, käynnistetäänkö se Steamista vai Proton-Autogenista. Muutkin asetukset (Proton, MangoHud, GameMode...) tulevat samoista asetuksista.
+Prefixiä, jota Steam säilyttää pelille (steamapps/compatdata/<AppID>), EI käytetä pelin suorittamiseen. Se näytetään vain nimellä ”Prefix Steam” (vain luku) kohdassa ”Muokkaa”.
+
+Steamista käynnistetyt pelit:
+
+- Ensimmäinen käynnistys Steamista lisää pelin kirjastoon tyypillä ”Steam” (Steam-kuvake; nimi ja AppID tulevat Steamista).
+- Peliä, joka on jo kirjastossa, ei koskaan muuteta.
+- Steamin suorittamia uudelleenjaettavia komponentteja ja asennusohjelmia (Visual C++, DirectX, .NET...) ei lisätä.
+- Pelit, jotka on lisätty Steam-käynnistyksellä ennen tätä ominaisuutta, eivät saa tyyppiä ”Steam” (ei automaattista siirtoa). Tyypin saamiseksi: poista peli kirjastosta (⋮ ”Lisää toimintoja” > ”Poista peli kirjastosta”) ja käynnistä se uudelleen Steamista. Sen asetukset (Proton, prefix, valinnat) nollautuvat: määritä ne uudelleen kohdassa ”Muokkaa”.
+- Jos haluat käyttää Steam-pelille toista prefixiä, vaihda ”Prefix” kohdassa ”Muokkaa”.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
 PROFIILIT
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
 --json-profile   Vie profiilit JSON-muodossa

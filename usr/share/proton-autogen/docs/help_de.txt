@@ -40,6 +40,28 @@ Ein separates Präfix pro Anwendung wird in folgenden Fällen empfohlen:
 Verwenden Sie --pa, um automatisch ein isoliertes Präfix für eine Anwendung zu erstellen.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEAM
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+proton-autogen install-steam     Proton-Autogen als Steam-Kompatibilitätswerkzeug installieren
+proton-autogen uninstall-steam   Aus Steam entfernen
+(auch im Menü „Steam-Konfiguration“)
+
+Wählen Sie nach der Installation Proton-Autogen in den Steam-Eigenschaften eines Spiels (Kompatibilität) aus. Steam startet das Spiel dann über Proton-Autogen.
+
+Welches Präfix wird verwendet?
+
+Ein Spiel läuft immer mit dem Proton-Autogen-Präfix aus seiner Konfiguration („Prefix“ unter „Bearbeiten“, standardmäßig „main“), egal ob es über Steam oder über Proton-Autogen gestartet wird. Auch die übrigen Optionen (Proton, MangoHud, GameMode ...) stammen aus dieser Konfiguration.
+Das Präfix, das Steam für das Spiel anlegt (steamapps/compatdata/<AppID>), wird NICHT zum Starten verwendet. Es wird nur als „Prefix Steam“ (schreibgeschützt) unter „Bearbeiten“ angezeigt.
+
+Über Steam gestartete Spiele:
+
+- Beim ersten Start über Steam wird das Spiel mit dem Typ „Steam“ zur Bibliothek hinzugefügt (Steam-Symbol; Name und AppID stammen von Steam).
+- Ein Spiel, das bereits in der Bibliothek ist, wird nie verändert.
+- Redistributables und Installer, die Steam ausführt (Visual C++, DirectX, .NET ...), werden nicht hinzugefügt.
+- Spiele, die vor dieser Funktion durch einen Steam-Start hinzugefügt wurden, haben nicht den Typ „Steam“ (keine automatische Migration). So erhalten sie ihn: Spiel aus der Bibliothek entfernen (⋮ „Weitere Aktionen“ > „Spiel aus der Bibliothek entfernen“) und danach erneut über Steam starten. Die Einstellungen (Proton, Präfix, Optionen) werden dabei zurückgesetzt: unter „Bearbeiten“ neu einstellen.
+- Um für ein Steam-Spiel ein anderes Präfix zu verwenden, ändern Sie „Prefix“ unter „Bearbeiten“.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
 PROFILE
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
 --json-profile   Profile im JSON-Format exportieren

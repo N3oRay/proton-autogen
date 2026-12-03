@@ -40,6 +40,28 @@ Prefixa veqetandî ji bo her sepanê di van rewşan de tê pêşniyarkirin:
 --pa bikar bînin da ku bi awayekî xweber prefixeke veqetandî ji bo sepanekê biafirînin.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEAM
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+proton-autogen install-steam     Proton-Autogen wekî amûra lihevhatina Steam saz bike
+proton-autogen uninstall-steam   Ji Steam rake
+(di menuya «Steam configuration» de jî)
+
+Piştî sazkirinê, di taybetmendiyên Steam yên lîstikekê de (Lihevhatin) Proton-Autogen hilbijêrin. Steam piştre lîstikê bi riya Proton-Autogen dimeşîne.
+
+Kîjan prefix tê bikaranîn?
+
+Lîstik her dem bi prefixa Proton-Autogen ya di veavakirina wê de hatiye diyarkirin dimeşe («Prefix» di «Edit» de, bi default «main»), çi ji Steam çi ji Proton-Autogen were destpêkirin. Vebijarkên wê yên din (Proton, MangoHud, GameMode...) jî ji heman veavakirinê tên.
+Prefixa ku Steam ji bo lîstikê diparêze (steamapps/compatdata/<AppID>) ji bo meşandina wê NAHÊ bikaranîn. Tenê wekî «Prefix Steam» (tenê-xwendin) di «Edit» de tê nîşandan.
+
+Lîstikên ji Steam hatine destpêkirin:
+
+- Destpêka yekem ji Steam lîstikê bi cureya «Steam» li pirtûkxaneyê zêde dike (îkona Steam; nav û AppID ji Steam tên).
+- Lîstikeke ku jixwe di pirtûkxaneyê de ye tu carî nayê guhertin.
+- Redistributable û sazkerên ku Steam dimeşîne (Visual C++, DirectX, .NET...) nayên zêdekirin.
+- Lîstikên ku beriya vê taybetmendiyê bi destpêkirina Steam hatine zêdekirin cureya «Steam» nagirin (koçberiya xweber tune ye). Ji bo ku bigirin: lîstikê ji pirtûkxaneyê rakin (⋮ «More actions» > «Remove game from library»), paşê dîsa ji Steam bidin destpêkirin. Mîhengên wê (Proton, prefix, vebijark) tên vesazkirin: dîsa di «Edit» de saz bikin.
+- Ji bo bikaranîna prefixeke din ji bo lîstikeke Steam, «Prefix» di «Edit» de biguherînin.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
 PROFÎL
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
 --json-profile   Profîlan bi formata JSON derxe

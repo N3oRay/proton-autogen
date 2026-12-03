@@ -40,6 +40,28 @@ Un prefix dedicato per applicazione è raccomandato nei seguenti casi:
 Usa --pa per creare automaticamente un prefix isolato per un'applicazione.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEAM
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+proton-autogen install-steam     Installa Proton-Autogen come strumento di compatibilità di Steam
+proton-autogen uninstall-steam   Rimuovilo da Steam
+(anche nel menu "Configurazione Steam")
+
+Dopo l'installazione, scegli Proton-Autogen nelle proprietà Steam di un gioco (Compatibilità). Steam avvierà poi il gioco tramite Proton-Autogen.
+
+Quale prefix viene usato?
+
+Un gioco viene sempre eseguito con il prefix di Proton-Autogen impostato nella sua configurazione ("Prefix" in "Modifica", "main" per impostazione predefinita), sia che venga avviato da Steam sia da Proton-Autogen. Anche le altre opzioni (Proton, MangoHud, GameMode...) provengono da questa configurazione.
+Il prefix che Steam conserva per il gioco (steamapps/compatdata/<AppID>) NON viene usato per eseguirlo. Viene mostrato solo come "Prefix Steam" (sola lettura) in "Modifica".
+
+Giochi avviati da Steam:
+
+- Il primo avvio da Steam aggiunge il gioco alla libreria con il tipo "Steam" (icona Steam; nome e AppID forniti da Steam).
+- Un gioco già presente nella libreria non viene mai modificato.
+- I redistribuibili e gli installer eseguiti da Steam (Visual C++, DirectX, .NET...) non vengono aggiunti.
+- I giochi aggiunti da un avvio Steam prima di questa funzione non hanno il tipo "Steam" (nessuna migrazione automatica). Per assegnarglielo: rimuovi il gioco dalla libreria (⋮ "Altre azioni" > "Rimuovi il gioco dalla libreria"), poi avvialo di nuovo da Steam. Le sue impostazioni (Proton, prefix, opzioni) vengono reimpostate: configurale di nuovo in "Modifica".
+- Per usare un altro prefix per un gioco Steam, cambia "Prefix" in "Modifica".
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
 PROFILI
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
 --json-profile   Esporta i profili in formato JSON

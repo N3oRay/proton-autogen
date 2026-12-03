@@ -40,6 +40,28 @@ Een toegewijd prefix per toepassing wordt aanbevolen in de volgende gevallen:
 Gebruik --pa om automatisch een geïsoleerd prefix voor een toepassing te maken.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEAM
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+proton-autogen install-steam     Proton-Autogen installeren als Steam-compatibiliteitstool
+proton-autogen uninstall-steam   Uit Steam verwijderen
+(ook in het menu "Steam-configuratie")
+
+Kies na de installatie Proton-Autogen in de Steam-eigenschappen van een game (Compatibiliteit). Steam start de game dan via Proton-Autogen.
+
+Welk prefix wordt gebruikt?
+
+Een game draait altijd met het Proton-Autogen-prefix uit zijn configuratie ("Prefix" in "Bewerken", standaard "main"), of hij nu vanuit Steam of vanuit Proton-Autogen wordt gestart. De overige opties (Proton, MangoHud, GameMode...) komen ook uit die configuratie.
+Het prefix dat Steam voor de game bewaart (steamapps/compatdata/<AppID>) wordt NIET gebruikt om hem uit te voeren. Het wordt alleen getoond als "Prefix Steam" (alleen-lezen) in "Bewerken".
+
+Vanuit Steam gestarte games:
+
+- De eerste start vanuit Steam voegt de game toe aan de bibliotheek met het type "Steam" (Steam-pictogram; naam en AppID komen van Steam).
+- Een game die al in de bibliotheek staat, wordt nooit gewijzigd.
+- Redistributables en installers die Steam uitvoert (Visual C++, DirectX, .NET...) worden niet toegevoegd.
+- Games die vóór deze functie door een Steam-start zijn toegevoegd, hebben niet het type "Steam" (geen automatische migratie). Om het type te krijgen: verwijder de game uit de bibliotheek (⋮ "Meer acties" > "Spel uit bibliotheek verwijderen") en start hem opnieuw vanuit Steam. De instellingen (Proton, prefix, opties) worden dan gereset: stel ze opnieuw in via "Bewerken".
+- Wijzig "Prefix" in "Bewerken" om een ander prefix voor een Steam-game te gebruiken.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
 PROFIELEN
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
 --json-profile   Profielen exporteren in JSON-indeling

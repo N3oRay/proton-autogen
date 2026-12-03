@@ -40,6 +40,28 @@ Se recomienda un prefijo dedicado por aplicación en los siguientes casos:
 Utilice --pa para crear automáticamente un prefijo aislado para una aplicación.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEAM
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+proton-autogen install-steam     Instalar Proton-Autogen como herramienta de compatibilidad de Steam
+proton-autogen uninstall-steam   Quitarlo de Steam
+(también en el menú "Configuración de Steam")
+
+Una vez instalado, elija Proton-Autogen en las propiedades de Steam de un juego (Compatibilidad). Steam lanzará entonces el juego a través de Proton-Autogen.
+
+¿Qué prefijo se utiliza?
+
+Un juego siempre se ejecuta con el prefijo de Proton-Autogen definido en su configuración ("Prefix" en "Editar", "main" por defecto), tanto si se lanza desde Steam como desde Proton-Autogen. Sus demás opciones (Proton, MangoHud, GameMode...) también provienen de esa configuración.
+El prefijo que Steam guarda para el juego (steamapps/compatdata/<AppID>) NO se utiliza para ejecutarlo. Solo se muestra como "Prefix Steam" (solo lectura) en "Editar".
+
+Juegos lanzados desde Steam:
+
+- El primer lanzamiento desde Steam añade el juego a la biblioteca con el tipo "Steam" (icono de Steam; nombre y AppID proporcionados por Steam).
+- Un juego que ya está en la biblioteca nunca se modifica.
+- Los redistribuibles e instaladores que Steam ejecuta (Visual C++, DirectX, .NET...) no se añaden.
+- Los juegos añadidos por un lanzamiento de Steam antes de esta función no tienen el tipo "Steam" (sin migración automática). Para dárselo: elimine el juego de la biblioteca (⋮ "Más acciones" > "Eliminar juego de la biblioteca") y vuelva a lanzarlo desde Steam. Sus ajustes (Proton, prefijo, opciones) se restablecen: vuelva a configurarlos en "Editar".
+- Para usar otro prefijo en un juego de Steam, cambie "Prefix" en "Editar".
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
 PERFILES
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
 --json-profile   Exportar los perfiles en formato JSON

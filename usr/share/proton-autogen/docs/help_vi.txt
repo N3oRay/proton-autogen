@@ -40,6 +40,28 @@ Nên sử dụng prefix riêng cho từng ứng dụng trong các trường hợ
 Sử dụng --pa để tự động tạo prefix riêng biệt cho một ứng dụng.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEAM
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+proton-autogen install-steam     Cài Proton-Autogen làm công cụ tương thích của Steam
+proton-autogen uninstall-steam   Gỡ khỏi Steam
+(cũng có trong menu "Cấu hình Steam")
+
+Sau khi cài, hãy chọn Proton-Autogen trong thuộc tính Steam của trò chơi (Tương thích). Steam sẽ khởi chạy trò chơi thông qua Proton-Autogen.
+
+Prefix nào được sử dụng?
+
+Trò chơi luôn chạy với prefix Proton-Autogen được đặt trong cấu hình của nó ("Prefix" trong "Chỉnh sửa", mặc định là "main"), dù được khởi chạy từ Steam hay từ Proton-Autogen. Các tùy chọn khác (Proton, MangoHud, GameMode...) cũng lấy từ cấu hình đó.
+Prefix mà Steam giữ cho trò chơi (steamapps/compatdata/<AppID>) KHÔNG được dùng để chạy trò chơi. Nó chỉ được hiển thị là "Prefix Steam" (chỉ đọc) trong "Chỉnh sửa".
+
+Trò chơi khởi chạy từ Steam:
+
+- Lần khởi chạy đầu tiên từ Steam sẽ thêm trò chơi vào thư viện với loại "Steam" (biểu tượng Steam; tên và AppID do Steam cung cấp).
+- Trò chơi đã có trong thư viện sẽ không bao giờ bị sửa đổi.
+- Các gói phân phối lại và trình cài đặt do Steam chạy (Visual C++, DirectX, .NET...) không được thêm vào.
+- Các trò chơi được thêm bằng lần khởi chạy Steam trước khi có tính năng này không có loại "Steam" (không có di chuyển tự động). Để có loại này: xóa trò chơi khỏi thư viện (⋮ "Thêm thao tác" > "Xóa trò chơi khỏi thư viện") rồi khởi chạy lại từ Steam. Cài đặt của nó (Proton, prefix, tùy chọn) sẽ được đặt lại: hãy thiết lập lại trong "Chỉnh sửa".
+- Để dùng prefix khác cho một trò chơi Steam, hãy đổi "Prefix" trong "Chỉnh sửa".
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
 HỒ SƠ
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
 --json-profile   Xuất hồ sơ ở định dạng JSON

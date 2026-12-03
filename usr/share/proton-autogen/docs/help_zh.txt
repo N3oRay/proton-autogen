@@ -40,6 +40,28 @@ default     主前缀
 使用 --pa 可为应用程序自动创建隔离前缀。
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEAM
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+proton-autogen install-steam     将 Proton-Autogen 安装为 Steam 兼容性工具
+proton-autogen uninstall-steam   从 Steam 中移除
+（也可在菜单 “Steam 配置” 中操作）
+
+安装后，在游戏的 Steam 属性（兼容性）中选择 Proton-Autogen。之后 Steam 会通过 Proton-Autogen 启动该游戏。
+
+使用哪个前缀？
+
+无论从 Steam 还是从 Proton-Autogen 启动，游戏始终使用其配置中指定的 Proton-Autogen 前缀（“编辑” 中的 “Prefix”，默认为 “main”）。其他选项（Proton、MangoHud、GameMode 等）也来自同一配置。
+Steam 为该游戏保留的前缀（steamapps/compatdata/<AppID>）不会用于运行游戏，只会在 “编辑” 中显示为 “Prefix Steam”（只读）。
+
+从 Steam 启动的游戏：
+
+- 首次从 Steam 启动时，游戏会以 “Steam” 类型添加到库中（Steam 图标；名称和 AppID 来自 Steam）。
+- 已在库中的游戏绝不会被修改。
+- Steam 运行的可再发行组件和安装程序（Visual C++、DirectX、.NET 等）不会被添加。
+- 在此功能推出之前通过 Steam 启动而添加的游戏没有 “Steam” 类型（不会自动迁移）。要获得该类型：先将游戏从库中移除（⋮ “更多操作” > “从库中移除游戏”），再从 Steam 重新启动。其设置（Proton、前缀、选项）会被重置，请在 “编辑” 中重新设置。
+- 要为 Steam 游戏使用其他前缀，请在 “编辑” 中更改 “Prefix”。
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
 配置文件
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
 --json-profile   导出配置文件为 JSON

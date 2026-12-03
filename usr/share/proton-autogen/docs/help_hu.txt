@@ -40,6 +40,28 @@ Alkalmazásonként külön prefix használata a következő esetekben ajánlott:
 Használja a --pa kapcsolót, hogy automatikusan létrehozzon egy elkülönített prefixet egy alkalmazáshoz.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEAM
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+proton-autogen install-steam     A Proton-Autogen telepítése Steam-kompatibilitási eszközként
+proton-autogen uninstall-steam   Eltávolítás a Steamből
+(a „Steam beállítása” menüben is)
+
+Telepítés után válassza ki a Proton-Autogent a játék Steam-tulajdonságaiban (Kompatibilitás). A Steam ezután a Proton-Autogenen keresztül indítja a játékot.
+
+Melyik prefixet használja?
+
+A játék mindig a konfigurációjában megadott Proton-Autogen prefixszel fut („Prefix” a „Szerkesztés” alatt, alapértelmezés szerint „main”), függetlenül attól, hogy a Steamből vagy a Proton-Autogenből indítják. A többi beállítása (Proton, MangoHud, GameMode...) is ebből a konfigurációból származik.
+A prefixet, amelyet a Steam a játékhoz tárol (steamapps/compatdata/<AppID>), NEM használja a játék futtatásához. Csak „Prefix Steam” néven jelenik meg (csak olvasható) a „Szerkesztés” alatt.
+
+Steamből indított játékok:
+
+- A Steamből történő első indítás „Steam” típussal adja hozzá a játékot a könyvtárhoz (Steam-ikon; a nevet és az AppID-t a Steam adja).
+- A már a könyvtárban lévő játékot soha nem módosítja.
+- A Steam által futtatott újraterjeszthető csomagokat és telepítőket (Visual C++, DirectX, .NET...) nem adja hozzá.
+- A funkció bevezetése előtt Steam-indítással hozzáadott játékok nem kapnak „Steam” típust (nincs automatikus migráció). A típus megszerzéséhez: távolítsa el a játékot a könyvtárból (⋮ „További műveletek” > „Játék eltávolítása a könyvtárból”), majd indítsa újra a Steamből. A beállításai (Proton, prefix, opciók) visszaállnak: állítsa be őket újra a „Szerkesztés” alatt.
+- Ha más prefixet szeretne használni egy Steam-játékhoz, módosítsa a „Prefix” mezőt a „Szerkesztés” alatt.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
 PROFILOK
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
 --json-profile   Profilok exportálása JSON formátumban

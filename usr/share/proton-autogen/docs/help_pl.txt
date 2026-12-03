@@ -40,6 +40,28 @@ Dedykowany prefiks dla każdej aplikacji jest zalecany w następujących przypad
 Użyj --pa, aby automatycznie utworzyć izolowany prefiks dla aplikacji.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEAM
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+proton-autogen install-steam     Zainstaluj Proton-Autogen jako narzędzie zgodności Steam
+proton-autogen uninstall-steam   Usuń go ze Steam
+(także w menu „Konfiguracja Steam”)
+
+Po instalacji wybierz Proton-Autogen we właściwościach Steam gry (Zgodność). Steam będzie wtedy uruchamiać grę przez Proton-Autogen.
+
+Którego prefiksu używa gra?
+
+Gra zawsze działa z prefiksem Proton-Autogen ustawionym w jej konfiguracji („Prefix” w „Edytuj”, domyślnie „main”), niezależnie od tego, czy jest uruchamiana ze Steam, czy z Proton-Autogen. Pozostałe opcje (Proton, MangoHud, GameMode...) również pochodzą z tej konfiguracji.
+Prefiks, który Steam przechowuje dla gry (steamapps/compatdata/<AppID>), NIE jest używany do jej uruchomienia. Jest tylko wyświetlany jako „Prefix Steam” (tylko do odczytu) w „Edytuj”.
+
+Gry uruchamiane ze Steam:
+
+- Pierwsze uruchomienie ze Steam dodaje grę do biblioteki z typem „Steam” (ikona Steam; nazwa i AppID pochodzą ze Steam).
+- Gra, która już jest w bibliotece, nigdy nie jest modyfikowana.
+- Pakiety redystrybucyjne i instalatory uruchamiane przez Steam (Visual C++, DirectX, .NET...) nie są dodawane.
+- Gry dodane przez uruchomienie ze Steam przed wprowadzeniem tej funkcji nie mają typu „Steam” (brak automatycznej migracji). Aby go uzyskały: usuń grę z biblioteki (⋮ „Więcej akcji” > „Usuń grę z biblioteki”), a następnie uruchom ją ponownie ze Steam. Jej ustawienia (Proton, prefiks, opcje) zostaną wtedy zresetowane: ustaw je ponownie w „Edytuj”.
+- Aby użyć innego prefiksu dla gry Steam, zmień „Prefix” w „Edytuj”.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
 PROFILE
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
 --json-profile   Eksportuj profile w formacie JSON
