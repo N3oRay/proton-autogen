@@ -1,0 +1,59 @@
+前提条件
+
+Proton-autogen は、いくつかの既存のツールを依存させ、それらのインストールと使用の管理を簡略化するための orchestrаторです。
+
+完全な Proton 環境を構築するには、以下のツールをインストールすることが推奨されます：
+
+    Steam
+    GameMode
+    MangoHud
+    ProtonUp-Qt
+
+Arch Linux / CachyOS のインストール
+
+    系统を同期する
+
+    sudo pacman -Syu
+
+    必要なパッケージをインストールする
+
+    sudo pacman -S steam gamemode mangohud protonup-qt
+
+Steam の起動オプション
+--------------------------
+
+GameMode を有効にする：
+
+    gamemoderun %command%
+
+MangoHud を有効にする：
+
+    mangohud %command%
+
+GameMode と MangoHud を両方有効にする：
+
+    mangohud gamemoderun %command%
+
+オプション
+---------
+
+ProtonUp-Qt を起動し、Steam を選択して、Proton-GE の最新バージョンをインストールする。
+
+メリット
+---------
+
+    GameMode：ゲーム中に CPU のパフォーマンスを自動的に最適化します。
+    MangoHud：ゲーム中に FPS とシステム統計を表示するインゲームオーバレイを表示します。
+    ProtonUp-Qt：プロton-GE のバージョンを簡単にインストールし、管理できます。
+
+これらのツールがインストールされると、Proton-autogen はあなたの Proton 環境を自動管理し、Windows アプリを起動します。
+
+最低限の構成：
+
+- ProtonUp-Qt
+- Proton-autogen
+
+残りのツールは、性能と監視を向上させるための推奨です。
+訳文：
+
+

@@ -1,0 +1,81 @@
+Proton 경로
+
+Proton-autogen 자동으로 Steam, Steam Flatpak, Proton-GE, Proton-CachyOS, 및 시스템에서 설치된 Proton을 찾습니다.
+자동 검색되는 경로
+Steam
+
+Proton-autogen는 다음과 같은 폴더에서 자동으로 검색합니다:
+
+~/.steam/root/compatibilitytools.d
+~/.steam/steam/compatibilitytools.d
+~/.local/share/Steam/compatibilitytools.d
+Steam Runtime
+
+Steam에 설치된 다음 폴더에서 also 검색됩니다:
+
+~/.steam/steam/steamapps/common
+~/.local/share/Steam/steamapps/common
+시스템 설치
+
+Proton-autogen also Steam 폴더에서 사용하는 시스템 경로는 다음과 같습니다:
+
+/usr/share/steam/compatibilitytools.d
+
+이 경로는 Arch Linux 및 CachyOS와 같은 일부 운영체제에서 사용됩니다.
+Steam Flatpak
+
+Steam Flatpak가 설치된 경우 Proton-autogen은 다음과 같은 폴더에서 자동으로 검색합니다:
+
+~/.var/app/com.valvesoftware.Steam/.local/share/Steam/compatibilitytools.d
+~/.var/app/com.valvesoftware.Steam/.steam/root/compatibilitytools.d
+사용자 정의 경로 추가
+
+Proton는 사용자 정의 경로를 추가할 수 있습니다.
+
+~/.config/proton-autogen/proton-autogen.conf 파일에 다음과 같은 형식으로 경로를 추가합니다:
+
+[proton]
+paths=~/Proton
+
+여러개의 경로는 ;, : 또는 줄바꿈으로 분리할 수 있습니다.
+
+예:
+
+[proton]
+paths=/Proton;/Games/Proton;/opt/proton
+경로 검출
+
+Proton-autogen 경로를 검출하는 방법:
+
+proton-autogen --proton-paths
+
+Proton Autogen에서 설치된 Proton 버전을 검출하는 방법:
+
+proton-autogen --list-protons
+
+Diagnosing 방법:
+
+proton-autogen --diag
+결론
+
+일반적으로는 설정이 필요하지 않습니다.
+
+Proton-autogen는 Steam, Steam Flatpak, Proton-GE, Proton-CachyOS, 및 시스템에서 설치된 Proton을 자동으로 검색합니다.
+
+만약 Proton의 설치 위치가 특정한 디렉토리에 위치한다면, 해당 디렉토리를 ~/.config/proton-autogen/proton-autogen.conf 파일에 추가합니다.
+참고 문장
+
+    Steam: Valve의 게임플랫폼
+    Steam Flatpak: Valve의 게임플랫폼에 포함된 Flatpak
+    Proton-GE: Valve의 게임플랫폼에 포함된 실행자
+    Proton-CachyOS: Valve의 게임플랫폼에 포함된 실행자
+    시스템: Linux의 기본 시스템 프로그램
+
+문장의 의미
+
+    Proton-autogen은 Steam, Steam Flatpak, Proton-GE, Proton-CachyOS, 및 시스템에서 설치된 Proton을 자동으로 검색합니다.
+    Proton은 Valve의 게임플랫폼입니다.
+    Steam Flatpak는 Valve의 게임플랫폼에 포함된 Flatpak입니다.
+    Proton-GE는 Valve의 게임플랫폼에 포함된 실행자입니다.
+    Proton-CachyOS는 Valve의 게임플랫폼에 포함된 실행자입니다.
+    Steam, Steam Flatpak, Proton-GE, Proton-CachyOS, 및 시스템은 Linux의 기본 시스템 프로그램입니다.
