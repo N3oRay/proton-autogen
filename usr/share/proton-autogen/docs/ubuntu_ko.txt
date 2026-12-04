@@ -1,0 +1,61 @@
+## 미리썬 자동화 환경
+
+Proton-autogen은 여러 기존 도구에 의존하며, 이들의 설치 및 사용을 간소화하는 오케스트레이터 역할을 합니다.
+
+완전한 Proton 환경을 구축하기 위해 다음을 설치하는 것이 좋습니다:
+
+- Steam
+- GameMode
+- MangoHud
+- ProtonUp-Qt
+
+Linux Mint / Ubuntu에서 설치
+----------------------------------
+
+    시스템을 업데이트하세요
+ 
+    sudo apt update && sudo apt upgrade -y
+
+    GameMode를 설치하세요
+
+    sudo apt install gamemode -y
+
+Steam 시작 옵션:
+
+gamemoderun %command%
+
+    MangoHud를 설치하세요
+
+    sudo apt install mangohud -y
+
+Steam 시작 옵션:
+
+mangohud %command%
+
+GameMode와 함께 사용할 경우 다음과 같이 실행하세요:
+
+mangohud gamemoderun %command%
+
+    ProtonUp-Qt를 설치하세요
+
+    Flatpak가 설치된 경우:
+
+    flatpak install flathub net.davidotek.pupgui2
+
+선택 사항:
+ProtonUp-Qt를 실행한 후 Steam을 선택한 다음, Proton-GE의 최신 버전을 설치하세요.
+
+장점:
+
+- GameMode: 게임 중에도 CPU 성능을 자동으로 최적화합니다.
+- MangoHud: 게임 내 오버레이로 FPS와 시스템 통계를 표시합니다.
+- ProtonUp-Qt: Proton-GE 버전을 쉽게 설치하고 관리할 수 있습니다.
+
+이 도구들을 설치하면 Proton-autogen이 자동으로 Proton 환경을 관리하고 Windows 애플리케이션을 실행할 수 있습니다.
+
+권장 최소 설치 환경:
+
+- ProtonUp-Qt
+- Proton-autogen
+
+나머지 도구는 성능 향상과 모니터링을 위해 권장되지만 선택 사항입니다.

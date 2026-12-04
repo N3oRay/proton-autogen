@@ -13,7 +13,7 @@ Wine가 필요하다면 자동으로 Wine를 사용합니다.
 ✓ Steam 설정 없이 실행
 ✓ Proton 최적 버전 찾기
 ✓ Wine 사용을 위한 자동 설정
-✓ 앱별 프로필 로드
+✓ 애플리케이션별 프로필 지원
 ✓ Gamescope, GameMode, MangoHud 등 사용
 ✓ Steam, Flatpak, 자동 설치 등 호환성
 ✓ 훨씬 лег크, 필요한 라이브러리가 없음
