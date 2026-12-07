@@ -161,8 +161,63 @@ Large modules should progressively delegate responsibilities to specialized comp
 # **3. Project Structure**  
 ## **3.1 Repository Structure**  
 The repository contains application code, packaging definitions, documentation, automation and development resources.  
-text  
-proton-autogen/ │ ├── .github/ │   └── workflows/ │ ├── debian/ │ ├── docs/ │   ├── ARCHITECTURE.md │   ├── DATA_MODEL.md │   ├── screenshots/ │   └── guides/ │ ├── log/ │ ├── tests/ │ ├── tools/ │ ├── usr/ │   ├── bin/ │   │   └── proton-autogen │   │ │   └── lib/ │       └── python3/ │           └── dist-packages/ │               └── proton_autogen/ │                   ├── core.py │                   ├── backend.py │                   ├── ux/ │                   ├── detection/ │                   ├── profiles/ │                   ├── protondb/ │                   └── utils/ │ ├── build.sh ├── install.sh ├── uninstall.sh ├── update.sh │ ├── pyproject.toml ├── requirements.txt ├── requirements-dev.txt │ ├── PKGBUILD ├── .SRCINFO ├── proton-autogen.spec │ ├── io.github.N3oRay.ProtonAutogen.yml ├── io.github.N3oRay.ProtonAutogen.metainfo.xml │ ├── README.md ├── CONTRIBUTING.md ├── SECURITY.md └── LICENSE   
+```text
+
+proton-autogen/
+├── .github/
+│   └── workflows/
+│
+├── debian/
+│
+├── docs/
+│   ├── ARCHITECTURE.md
+│   ├── DATA_MODEL.md
+│   ├── screenshots/
+│   └── guides/
+│
+├── log/
+├── tests/
+├── tools/
+│
+├── usr/
+│   ├── bin/
+│   │   └── proton-autogen
+│   │
+│   └── lib/
+│       └── python3/
+│           └── dist-packages/
+│               └── proton_autogen/
+│                   ├── core.py
+│                   ├── backend.py
+│                   ├── ux/
+│                   ├── detection/
+│                   ├── profiles/
+│                   ├── protondb/
+│                   └── utils/
+│
+├── build.sh
+├── install.sh
+├── uninstall.sh
+├── update.sh
+│
+├── pyproject.toml
+├── requirements.txt
+├── requirements-dev.txt
+│
+├── PKGBUILD
+├── .SRCINFO
+├── proton-autogen.spec
+│
+├── io.github.N3oRay.ProtonAutogen.yml
+├── io.github.N3oRay.ProtonAutogen.metainfo.xml
+│
+├── README.md
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── SECURITY.md
+└── LICENSE
+
+```
 This is a documentation-oriented overview. Individual files and subdirectories should be verified against the current repository before maintaining this tree as an exhaustive inventory.  
 ## **3.2 Python Package**  
 The Python application is located under:  
