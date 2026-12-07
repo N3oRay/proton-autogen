@@ -315,7 +315,40 @@ Dropped executable files should enter the same validation and launch preparation
 ## **6.1 Standard Execution Flow**  
 The following diagram represents the logical execution lifecycle.  
 ```mermaid  
-flowchart TD      A["User Request"] --> B["Validate Executable"]     B --> C{"Executable Valid?"}      C -->|No| ERROR["Report Validation Error"]     C -->|Yes| D["Load Game Configuration"]      D --> E["Detect Available Runtimes"]     E --> F["Resolve Runtime"]      F --> G{"Proton Available?"}      G -->|Yes| H["Select Proton"]     G -->|No| I["Evaluate Wine Fallback"]      H --> J["Resolve Prefix"]     I --> J      J --> K["Resolve Execution Profile"]     K --> L["Build Environment"]      L --> M["Apply Optional Optimizations"]     M --> N["Start Process"]      N --> O["Monitor Execution"]     O --> P["Finalize Session"]      P --> Q["Persist Statistics"]      ERROR --> R["End"]     Q --> R   
+
+flowchart TD
+    A["User Request"] --> B["Validate Executable"]
+
+    B --> C{"Executable Valid?"}
+
+    C -->|No| ERROR["Report Validation Error"]
+    C -->|Yes| D["Load Application Configuration"]
+
+    D --> E["Detect Available Runtimes"]
+    E --> F["Resolve Runtime"]
+
+    F --> G{"Proton Available?"}
+
+    G -->|Yes| H["Select Proton"]
+    G -->|No| I["Evaluate Wine Fallback"]
+
+    H --> J["Resolve Prefix"]
+    I --> J
+
+    J --> K["Resolve Execution Profile"]
+    K --> L["Build Execution Environment"]
+
+    L --> M["Apply Optional Optimizations"]
+    M --> N["Start Application Process"]
+
+    N --> O["Monitor Execution"]
+    O --> P["Finalize Session"]
+
+    P --> Q["Persist Execution Statistics"]
+
+    ERROR --> R["End"]
+    Q --> R
+
 ```
 ## **6.2 Execution Phases**  
 | | |  
