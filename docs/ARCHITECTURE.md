@@ -535,7 +535,17 @@ Logical sources include:
 The final configuration is resolved before execution.  
 ## **10.2 Profile Resolution**  
 ```mermaid  
-flowchart TD      A["Application Defaults"] --> B["System Capabilities"]     B --> C["Selected Profile"]     C --> D["Game Configuration"]     D --> E["User Overrides"]     E --> F["Launch-Time Overrides"]     F --> G["Resolved Environment"]   
+
+flowchart TD
+    A["Application Defaults"] --> B["System Capabilities"]
+    B --> C["Selected Profile"]
+    C --> D["Game Configuration"]
+    D --> E["User Overrides"]
+    E --> F["Launch-Time Overrides"]
+    F --> G["Resolved Execution Environment"]
+
+    style G fill:#15803d,color:#fff,stroke:#166534
+
 ```
 This diagram represents a proposed resolution model. Exact precedence must be verified against the current implementation.  
 ## **10.3 Environment Variables**  
