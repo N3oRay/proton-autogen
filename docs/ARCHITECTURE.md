@@ -56,8 +56,80 @@ Its main logical components are:
 | Integration Services | Communicate with external tools and services |   
 | Persistence Layer | Store application and game data |   
 ## **1.3 High-Level Architecture**  
-mermaid  
-flowchart TB      USER["User"]      subgraph ENTRY["Application Entry Points"]         CLI["CLI"]         GTK["GTK4 Interface"]         TUI["Console UI"]         FM["File Manager Integration"]     end      subgraph APP["Application Layer"]         BACKEND["Backend / Orchestration"]         GAME["Game Management"]         IMPORT["Import Services"]         SESSION["Session Management"]     end      subgraph CORE["Core Services"]         ENGINE["Execution Engine"]         RUNTIME["Runtime Detection"]         PREFIX["Prefix Management"]         PROFILE["Profile System"]         HARDWARE["Hardware Detection"]     end      subgraph SYSTEM["External System"]         PROTON["Proton"]         WINE["Wine"]         STEAM["Steam"]         VULKAN["Vulkan / DXVK / VKD3D"]         TOOLS["GameMode / MangoHud / Gamescope"]         DESKTOP["Linux Desktop"]     end      subgraph DATA["Persistence"]         CONFIG["Configuration"]         LIBRARY["Game Library"]         HISTORY["Session History"]         SAVES["Save Management"]         CACHE["Cache"]     end      USER --> ENTRY     ENTRY --> BACKEND      BACKEND --> GAME     BACKEND --> IMPORT     BACKEND --> SESSION      BACKEND --> ENGINE      ENGINE --> RUNTIME     ENGINE --> PREFIX     ENGINE --> PROFILE     ENGINE --> HARDWARE      ENGINE --> PROTON     ENGINE --> WINE      RUNTIME --> STEAM     HARDWARE --> VULKAN     ENGINE --> TOOLS      BACKEND --> DATA     SESSION --> HISTORY     GAME --> LIBRARY     PROFILE --> CONFIG      FM --> DESKTOP   
+```mermaid
+
+flowchart TB
+    USER["User"]
+
+    subgraph ENTRY["Application Entry Points"]
+        CLI["CLI"]
+        GTK["GTK4 Interface"]
+        TUI["Console UI"]
+        FM["File Manager Integration"]
+    end
+
+    subgraph APP["Application Layer"]
+        BACKEND["Backend / Orchestration"]
+        GAME["Game Management"]
+        IMPORT["Import Services"]
+        SESSION["Session Management"]
+    end
+
+    subgraph CORE["Core Services"]
+        ENGINE["Execution Engine"]
+        RUNTIME["Runtime Detection"]
+        PREFIX["Prefix Management"]
+        PROFILE["Profile System"]
+        HARDWARE["Hardware Detection"]
+    end
+
+    subgraph SYSTEM["External System"]
+        PROTON["Proton"]
+        WINE["Wine"]
+        STEAM["Steam"]
+        VULKAN["Vulkan / DXVK / VKD3D"]
+        TOOLS["GameMode / MangoHud / Gamescope"]
+        DESKTOP["Linux Desktop"]
+    end
+
+    subgraph DATA["Persistence"]
+        CONFIG["Configuration"]
+        LIBRARY["Game Library"]
+        HISTORY["Session History"]
+        SAVES["Save Management"]
+        CACHE["Cache"]
+    end
+
+    USER --> ENTRY
+
+    ENTRY --> BACKEND
+
+    BACKEND --> GAME
+    BACKEND --> IMPORT
+    BACKEND --> SESSION
+    BACKEND --> ENGINE
+
+    ENGINE --> RUNTIME
+    ENGINE --> PREFIX
+    ENGINE --> PROFILE
+    ENGINE --> HARDWARE
+
+    ENGINE --> PROTON
+    ENGINE --> WINE
+
+    RUNTIME --> STEAM
+    HARDWARE --> VULKAN
+    ENGINE --> TOOLS
+
+    BACKEND --> DATA
+
+    SESSION --> HISTORY
+    GAME --> LIBRARY
+    PROFILE --> CONFIG
+
+    FM --> DESKTOP
+
+```
 This diagram represents logical responsibilities rather than a strict Python import hierarchy.  
 # **2. Design Principles**  
 Proton-Autogen follows several architectural principles.  
