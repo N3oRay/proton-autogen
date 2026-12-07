@@ -686,8 +686,97 @@ Persistent data must survive restarts.
 Temporary execution information should not be written to permanent configuration files without a defined purpose.  
 # **14. Linux System Integration**  
 ## **14.1 Steam Integration**  
-Proton-Autogen discovers Proton installations through supported Steam directory layouts.  
-The application does not require manual Steam shortcut creation for its standard execution workflow.  
+
+Proton-Autogen integrates with Steam through its compatibility tool mechanism.
+
+Steam integration provides an additional execution entry point and allows Steam-launched applications to be recognized and managed by Proton-Autogen.
+
+Responsibilities include:
+
+Receiving Steam execution context.
+Identifying applications through their Steam AppID.
+Reading Steam application manifests.
+Associating applications with their Steam compatibility prefixes.
+Registering recognized applications in the Proton-Autogen library.
+Preserving existing application configurations.
+Distinguishing regular Steam games from non-game executables and auxiliary processes.
+
+Steam integration should reuse the shared application management and execution infrastructure rather than implementing a separate execution engine.
+
+Steam remains responsible for its own application and compatibility data, while Proton-Autogen manages its own application metadata and configuration. 
+
+```mermaid  
+
+flowchart TB
+    subgraph ENTRY["Application Entry Points"]
+        CLI["CLI"]
+        GTK["GTK4 Interface"]
+        TUI["Console UI"]
+        FM["File Manager"]
+        STEAM["Steam"]
+    end
+
+    subgraph APP["Application Layer"]
+        BACKEND["Backend / Orchestrator"]
+        GAME["Application Management"]
+        IMPORT["Import Services"]
+    end
+
+    subgraph CORE["Execution Layer"]
+        ENGINE["Execution Engine"]
+        RUNTIME["Runtime Management"]
+        PREFIX["Prefix Management"]
+        PROFILE["Profile Resolution"]
+        ENV["Environment Builder"]
+    end
+
+    subgraph SERVICES["Supporting Services"]
+        HARDWARE["Hardware Detection"]
+        SESSION["Session Management"]
+        PERSIST["Persistence Service"]
+    end
+
+    subgraph SYSTEM["External Environment"]
+        PROTON["Proton"]
+        WINE["Wine"]
+        VULKAN["Vulkan / DXVK / VKD3D"]
+        TOOLS["GameMode / MangoHud / Gamescope"]
+        DESKTOP["Linux Desktop"]
+    end
+
+    CLI --> BACKEND
+    GTK --> BACKEND
+    TUI --> BACKEND
+    FM --> BACKEND
+    STEAM --> BACKEND
+
+    BACKEND --> GAME
+    BACKEND --> IMPORT
+    BACKEND --> ENGINE
+    BACKEND --> SESSION
+
+    ENGINE --> RUNTIME
+    ENGINE --> PREFIX
+    ENGINE --> PROFILE
+    ENGINE --> ENV
+
+    HARDWARE --> PROFILE
+    RUNTIME --> ENGINE
+    PREFIX --> ENGINE
+    PROFILE --> ENV
+
+    ENGINE --> PROTON
+    ENGINE --> WINE
+    ENV --> VULKAN
+    ENV --> TOOLS
+
+    SESSION --> PERSIST
+    GAME --> PERSIST
+    IMPORT --> PERSIST
+
+    FM --> DESKTOP
+```
+
 ## **14.2 Wine Integration**  
 Wine provides an alternative compatibility runtime.  
 The application should detect its availability and prepare the appropriate environment.  
