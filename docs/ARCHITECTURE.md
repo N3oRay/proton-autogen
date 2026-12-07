@@ -216,8 +216,8 @@ proton-autogen/
 ├── CONTRIBUTING.md
 ├── SECURITY.md
 └── LICENSE
-
 ```
+
 This is a documentation-oriented overview. Individual files and subdirectories should be verified against the current repository before maintaining this tree as an exhaustive inventory.  
 ## **3.2 Python Package**  
 The Python application is located under:  
@@ -225,16 +225,18 @@ text
 usr/lib/python3/dist-packages/proton_autogen/   
 The package contains the application engine, orchestration layer and specialized services.  
 ### **Main Modules**  
-| | |  
-|-|-|  
-| **Module** | **Responsibility** |   
-| core.py | Execution engine and environment preparation |   
-| backend.py | Application orchestration |   
-| ux/ | Graphical interface and user interactions |   
-| detection/ | Runtime and system capability detection |   
-| profiles/ | Execution profile definitions |   
-| protondb/ | ProtonDB integration |   
-| utils/ | Shared helper functions |   
+```text
+
+| **Module** | **Responsibility** |
+|---|---|
+| `core.py` | Execution engine and runtime environment preparation |
+| `backend.py` | Application orchestration and execution management |
+| `ux/` | Graphical interface and user interaction management |
+| `detection/` | Runtime and system capability detection |
+| `profiles/` | Execution profile management and configuration |
+| `protondb/` | ProtonDB integration and compatibility data retrieval |
+| `utils/` | Shared utilities and helper functions |
+```
 Additional modules should be documented as they are identified and their responsibilities confirmed.  
 # **4. System Architecture**  
 ## **4.1 Application Layer**  
@@ -312,8 +314,9 @@ Dropped executable files should enter the same validation and launch preparation
 # **6. Application Lifecycle**  
 ## **6.1 Standard Execution Flow**  
 The following diagram represents the logical execution lifecycle.  
-mermaid  
+```mermaid  
 flowchart TD      A["User Request"] --> B["Validate Executable"]     B --> C{"Executable Valid?"}      C -->|No| ERROR["Report Validation Error"]     C -->|Yes| D["Load Game Configuration"]      D --> E["Detect Available Runtimes"]     E --> F["Resolve Runtime"]      F --> G{"Proton Available?"}      G -->|Yes| H["Select Proton"]     G -->|No| I["Evaluate Wine Fallback"]      H --> J["Resolve Prefix"]     I --> J      J --> K["Resolve Execution Profile"]     K --> L["Build Environment"]      L --> M["Apply Optional Optimizations"]     M --> N["Start Process"]      N --> O["Monitor Execution"]     O --> P["Finalize Session"]      P --> Q["Persist Statistics"]      ERROR --> R["End"]     Q --> R   
+```
 ## **6.2 Execution Phases**  
 | | |  
 |-|-|  
@@ -498,8 +501,9 @@ Logical sources include:
 6. Launch-time overrides.  
 The final configuration is resolved before execution.  
 ## **10.2 Profile Resolution**  
-mermaid  
+```mermaid  
 flowchart TD      A["Application Defaults"] --> B["System Capabilities"]     B --> C["Selected Profile"]     C --> D["Game Configuration"]     D --> E["User Overrides"]     E --> F["Launch-Time Overrides"]     F --> G["Resolved Environment"]   
+```
 This diagram represents a proposed resolution model. Exact precedence must be verified against the current implementation.  
 ## **10.3 Environment Variables**  
 Environment variables are a major part of Proton-Autogen configuration.  
