@@ -80,15 +80,17 @@ text
 ~/.config/proton-autogen/ ~/.local/share/proton-autogen/ ~/.cache/proton-autogen/ ~/.local/state/proton-autogen/   
 Actual paths may differ depending on packaging, environment variables and application configuration.  
 ### **3.1 Recommended Directory Structure**  
-text  
+```text  
 proton-autogen/ │ ├── config/ │   ├── settings.json │   ├── profiles.json │   └── integrations.json │ ├── data/ │   ├── library.json │   ├── games/ │   │   └── <game-id>.json │   ├── sessions/ │   │   └── <session-id>.json │   ├── statistics.json │   └── saves/ │       └── <game-id>/ │ ├── cache/ │   ├── protondb/ │   ├── metadata/ │   └── hardware/ │ └── state/     ├── runtime.json     └── logs/   
+```
 This is a logical reference layout, not a claim that every file currently exists in this exact structure.  
 ## **4. Game Entity**  
 The Game entity represents a registered Windows game.  
 A game is identified independently from its executable path.  
 ### **4.1 Proposed Structure**  
-json  
+```json  
 {   "id": "game-uuid",   "name": "Example Game",   "executable": "/games/example/game.exe",   "working_directory": "/games/example",   "arguments": [],   "icon": null,   "cover": null,   "favorite": false,   "tags": [],   "runtime": {     "type": "proton",     "version": "GE-Proton"   },   "prefix_id": "prefix-uuid",   "profile_id": "profile-uuid",   "created_at": "2026-01-01T12:00:00Z",   "updated_at": "2026-01-01T12:00:00Z" }   
+```
 ### **4.2 Field Definitions**  
 | | | |  
 |-|-|-|  
@@ -122,9 +124,10 @@ Supported runtime types may include:
 - Proton-CachyOS.  
 - Wine.  
 - Custom runtime installations.  
-### **5.1 Proposed Structure**  
-json  
+### **5.1 Proposed Structure** 
+```json  
 {   "id": "runtime-uuid",   "name": "GE-Proton",   "type": "proton",   "version": "10",   "path": "/home/user/.steam/root/compatibilitytools.d/GE-Proton",   "source": "local",   "available": true,   "detected_at": "2026-01-01T12:00:00Z" }   
+```
 ### **5.2 Runtime Properties**  
 | | |  
 |-|-|  
@@ -142,8 +145,9 @@ Runtime information should be refreshed when installations are added, removed or
 A Prefix represents a Wine or Proton compatibility environment.  
 A prefix is associated with one or more games depending on the supported configuration model.  
 ### **6.1 Proposed Structure**  
-json  
+```json  
 {   "id": "prefix-uuid",   "name": "Example Game Prefix",   "path": "/home/user/Games/Prefixes/example",   "type": "proton",   "runtime_id": "runtime-uuid",   "created_at": "2026-01-01T12:00:00Z",   "last_used_at": "2026-01-02T12:00:00Z",   "managed": true,   "status": "valid" }   
+```
 ### **6.2 Prefix Lifecycle**  
 A prefix may have the following states:  
 - pending  
@@ -164,8 +168,9 @@ Prefix deletion must never be performed implicitly as a side effect of changing 
 ## **7. Profile Entity**  
 Profiles define reusable runtime and performance configurations.  
 ### **7.1 Proposed Structure**  
-json  
+```json  
 {   "id": "profile-uuid",   "name": "Performance",   "description": "Performance-oriented configuration",   "type": "builtin",   "enabled": true,   "settings": {     "dxvk": true,     "vkd3d": true,     "gamemode": true,     "mangohud": false,     "esync": true,     "fsync": true   },   "environment": {},   "created_at": "2026-01-01T12:00:00Z",   "updated_at": "2026-01-01T12:00:00Z" }   
+```
 ### **7.2 Profile Types**  
 | | |  
 |-|-|  
@@ -179,8 +184,9 @@ Updating the application must not silently overwrite user modifications.
 Game configuration represents settings specific to an individual game.  
 It should remain separate from reusable profiles.  
 ### **8.1 Proposed Structure**  
-json  
+```json  
 {   "game_id": "game-uuid",   "runtime_override": null,   "profile_override": null,   "prefix_override": null,   "environment": {     "DXVK_HUD": "fps"   },   "launch_arguments": [],   "optimization": {     "cpu": "auto",     "gpu": "auto"   },   "enabled": true }   
+```
 ### **8.2 Configuration Resolution**  
 The effective configuration should be resolved from:  
 1. Application defaults.  
@@ -198,8 +204,9 @@ This distinction is especially important for boolean settings.
 ## **9. Session Entity**  
 A Session represents one execution of a game.  
 ### **9.1 Proposed Structure**  
-json  
+```json  
 {   "id": "session-uuid",   "game_id": "game-uuid",   "started_at": "2026-01-01T12:00:00Z",   "ended_at": "2026-01-01T14:00:00Z",   "duration_seconds": 7200,   "runtime_id": "runtime-uuid",   "prefix_id": "prefix-uuid",   "profile_id": "profile-uuid",   "exit_code": 0,   "status": "completed" }   
+```
 ### **9.2 Session States**  
 - initializing  
 - running  
@@ -231,8 +238,9 @@ If aggregate statistics are stored separately, their consistency with session re
 ## **11. Save Management**  
 Save Management handles backup metadata and game save locations.  
 ### **11.1 Proposed Structure**  
-json  
-{   "id": "backup-uuid",   "game_id": "game-uuid",   "name": "Before Update",   "source_path": "/path/to/game/save",   "backup_path": "/path/to/backup",   "created_at": "2026-01-01T12:00:00Z",   "size_bytes": 1048576,   "status": "completed" }   
+```json  
+{   "id": "backup-uuid",   "game_id": "game-uuid",   "name": "Before Update",   "source_path": "/path/to/game/save",   "backup_path": "/path/to/backup",   "created_at": "2026-01-01T12:00:00Z",   "size_bytes": 1048576,   "status": "completed" } 
+```
 ### **11.2 Save Management Requirements**  
 - Each backup must be associated with a game.  
 - Original save files must remain untouched during backup creation.  
@@ -292,8 +300,22 @@ Unknown optional fields should be preserved where possible to improve forward co
 Invalid data should produce actionable diagnostics instead of silently resetting user configurations.  
 ## **15. Data Relationships**  
 The following diagram represents the proposed logical relationships.  
-mermaid  
-erDiagram     GAME ||--o{ SESSION : generates     GAME }o--o| PROFILE : uses     GAME }o--o| PREFIX : uses     GAME }o--o| RUNTIME : selects     PROFILE ||--o{ GAME : configures     PREFIX }o--|| RUNTIME : initialized_with     GAME ||--o{ SAVE_BACKUP : owns     GAME ||--o| GAME_CONFIG : configures     SESSION }o--o| RUNTIME : executes_with     SESSION }o--o| PREFIX : runs_in   
+```mermaid  
+erDiagram
+    GAME ||--o{ SESSION : generates
+    GAME }o--o| PROFILE : uses
+    GAME }o--o| PREFIX : uses
+    GAME }o--o| RUNTIME : selects
+
+    PROFILE ||--o{ GAME : configures
+    PREFIX }o--|| RUNTIME : initialized_with
+
+    GAME ||--o{ SAVE_BACKUP : owns
+    GAME ||--o| GAME_CONFIG : configures
+
+    SESSION }o--o| RUNTIME : executes_with
+    SESSION }o--o| PREFIX : runs_in
+```
 These relationships describe logical ownership and associations. They do not necessarily imply a relational database or foreign-key constraints.  
 ## **16. Data Lifecycle**  
 Data should follow explicit lifecycle rules.  
@@ -331,8 +353,9 @@ For frequently updated data, an explicit persistence strategy should be defined.
 Persisted data structures must be versioned.  
 ### **18.1 Schema Version**  
 Example:  
-json  
+```json  
 {   "schema_version": 1,   "data": {} }   
+```
 ### **18.2 Migration Rules**  
 - Migrations must be sequential.  
 - Each migration must be deterministic.  
@@ -340,9 +363,10 @@ json
 - Failed migrations must not leave partially migrated files.  
 - Migration results must be validated.  
 - Existing user configurations must remain recoverable.  
-Example:  
-text  
+Example:
+```text  
 Schema v1    |    v Migration v1 -> v2    |    v Migration v2 -> v3    |    v Schema v3   
+```
 Application version and data schema version should be treated independently.  
 ## **19. Backup and Recovery**  
 The application should distinguish:  
