@@ -8,12 +8,13 @@ Accessibility is an ongoing part of the project's development. We strive to make
 
 Our accessibility goals include:
 
-    Keyboard Accessibility: All essential application features should be accessible without requiring a mouse.
-    Screen Reader Compatibility: Graphical interface elements should expose meaningful labels, roles, states, and descriptions to assistive technologies.
-    Visual Accessibility: The interface should remain usable with different display settings, themes, contrast levels, and text scaling.
-    Motor Accessibility: Users should not be required to perform complex or time-sensitive interactions to complete essential tasks.
-    Cognitive Accessibility: Interface messages, navigation, and workflows should remain clear, consistent, and predictable.
-    Alternative Interaction Methods: Wherever practical, essential functionality should be available through both graphical and command-line interfaces.
+
+- **Keyboard Accessibility:** All essential application features should be accessible without requiring a mouse.
+- **Screen Reader Compatibility:** Graphical interface elements should expose meaningful labels, roles, states, and descriptions to assistive technologies.
+- **Visual Accessibility:** The interface should remain usable with different display settings, themes, contrast levels, and text scaling.
+- **Motor Accessibility:** Users should not be required to perform complex or time-sensitive interactions to complete essential tasks.
+- **Cognitive Accessibility:** Interface messages, navigation, and workflows should remain clear, consistent, and predictable.
+- **Alternative Interaction Methods:** Wherever practical, essential functionality should be available through both graphical and command-line interfaces.
 
 ## Graphical Interface (GTK)
 
@@ -65,12 +66,12 @@ We aim to make the interface usable by people with different visual requirements
 
 Development considerations include:
 
-    Respecting system-wide themes and color preferences.
-    Maintaining sufficient text and interface contrast.
-    Avoiding color as the only means of communicating information.
-    Supporting larger text and display scaling.
-    Using readable typography and clear visual hierarchy.
-    Providing meaningful labels for icons and graphical controls.
+- Respecting system-wide themes and color preferences.
+- Maintaining sufficient text and interface contrast.
+- Avoiding color as the only means of communicating information.
+- Supporting larger text and display scaling.
+- Using readable typography and clear visual hierarchy.
+- Providing meaningful labels for icons and graphical controls.
 
 ## Command-Line Accessibility
 
@@ -80,11 +81,11 @@ The command-line interface is an alternative way to interact with the applicatio
 
 We aim to ensure that:
 
-    Commands and options are clearly documented.
-    Error messages provide useful explanations.
-    Important information is available as text.
-    Output remains understandable and structured.
-    Essential operations do not unnecessarily depend on graphical interaction.
+- Commands and options are clearly documented.
+- Error messages provide useful explanations.
+- Important information is available as text.
+- Output remains understandable and structured.
+- Essential operations do not unnecessarily depend on graphical interaction.
 
 ## File Manager Integration
 
@@ -100,12 +101,12 @@ Accessibility is an ongoing development objective.
 
 Where practical, accessibility improvements should be evaluated through:
 
-    Keyboard-only navigation.
-    Screen reader testing.
-    GTK accessibility inspection.
-    Different display scaling settings.
-    High-contrast and alternative themes.
-    Different Linux desktop environments.
+- Keyboard-only navigation.
+- Screen reader testing.
+- GTK accessibility inspection.
+- Different display scaling settings.
+- High-contrast and alternative themes.
+- Different Linux desktop environments.
 
 Accessibility testing is not currently a guarantee of full compliance with any particular accessibility standard.
 
@@ -113,12 +114,12 @@ Accessibility testing is not currently a guarantee of full compliance with any p
 
 Accessibility support may vary depending on:
 
-    GTK and Python versions.
-    The Linux distribution.
-    The desktop environment.
-    The selected theme.
-    Installed assistive technologies.
-    Third-party file manager integrations.
+- GTK and Python versions.
+- The Linux distribution.
+- The desktop environment.
+- The selected theme.
+- Installed assistive technologies.
+- Third-party file manager integrations.
 
 Some features may require additional accessibility improvements.
 
@@ -168,7 +169,6 @@ We recognize that accessibility is not a one-time implementation task but an ong
 We welcome feedback from users with disabilities and contributors with accessibility expertise.
 
 Our goal is to make Proton-Autogen increasingly accessible, inclusive, and usable across Linux desktop environments.
-
-Project: Proton-Autogen
-Repository: https://github.com/N3oRay/proton-autogen
-License: MIT
+- **Project:** Proton-Autogen
+- **Repository:** https://github.com/N3oRay/proton-autogen
+- **License:** MIT
