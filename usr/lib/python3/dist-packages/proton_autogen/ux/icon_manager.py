@@ -664,8 +664,6 @@ ICON_MAPPING = {
     "charme": "8sexy.svg",
     "love": "9love.svg",
     "unreal": "10unreal.svg",
-    "gpu": "11gpu.svg",
-    "cpu": "11gpu.svg",
     "npu": "11gpu.svg",
     "bios": "11gpu.svg",
     "intel": "11gpu.svg",
@@ -890,9 +888,6 @@ ICON_MAPPING = {
 
     "dos": "wine.svg",
     "winrar": "winrar.svg",
-    "7z": "winrar.svg",
-    "7zip": "winrar.svg",
-    "zip": "winrar.svg",
     "hammer": "hammer.svg",
     "update": "cute.svg",
     "cute": "cute.svg",

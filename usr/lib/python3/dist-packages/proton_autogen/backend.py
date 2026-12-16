@@ -596,13 +596,6 @@ def find_windows_programs(root=None):
     if root is None:
         root = os.path.expanduser("~")
 
-    excluded_patterns = [
-        "/.steam/",
-        "/.cache/",
-        "/pfx/",
-        "/drive_c/windows/",
-    ]
-
     excluded_names = {
         "setup.exe",
         "install.exe",
