@@ -48,19 +48,18 @@ jobs:
           sudo mkdir -p /usr/share/proton-autogen
           sudo cp -r usr/share/proton-autogen/* /usr/share/proton-autogen/ || true
 
-          sudo mkdir -p /usr/lib/python3/dist-packages/proton_autogen
-          sudo cp -r usr/lib/python3/dist-packages/proton_autogen \
-            /usr/lib/python3/dist-packages/
+          SITE="$(/usr/bin/python3 -c 'import sysconfig; print(sysconfig.get_path("purelib"))')"
+          sudo mkdir -p "$SITE"
+          sudo cp -r usr/lib/python3/dist-packages/proton_autogen "$SITE/"
+          echo "PYTHONPATH=$SITE" >> "$GITHUB_ENV"
 
       - name: Run gamescope tests only
         run: |
-          export PYTHONPATH=/usr/lib/python3.*/site-packages
           export PATH=/usr/bin:$PATH
           python -m pytest tests/test_gamescope.py -v
 
       - name: Run tests
         run: |
-          export PYTHONPATH=/usr/lib/python3/dist-packages
           export PATH=/usr/bin:$PATH
           python3 -m pytest -v
 
@@ -100,19 +99,18 @@ jobs:
           mkdir -p /usr/share/proton-autogen
           cp -r usr/share/proton-autogen/* /usr/share/proton-autogen/ || true
 
-          mkdir -p /usr/lib/python3.*/site-packages/proton_autogen
-          cp -r usr/lib/python3/dist-packages/proton_autogen \
-            /usr/lib/python3.*/site-packages/
+          SITE="$(python -c 'import sysconfig; print(sysconfig.get_path("purelib"))')"
+          mkdir -p "$SITE"
+          cp -r usr/lib/python3/dist-packages/proton_autogen "$SITE/"
+          echo "PYTHONPATH=$SITE" >> "$GITHUB_ENV"
 
       - name: Run gamescope tests only
         run: |
-          export PYTHONPATH=/usr/lib/python3.*/site-packages
           export PATH=/usr/bin:$PATH
           python -m pytest tests/test_gamescope.py -v
 
       - name: Run tests
         run: |
-          export PYTHONPATH=/usr/lib/python3.*/site-packages
           export PATH=/usr/bin:$PATH
           python -m pytest -v
 
@@ -151,18 +149,17 @@ jobs:
           mkdir -p /usr/share/proton-autogen
           cp -r usr/share/proton-autogen/* /usr/share/proton-autogen/ || true
 
-          mkdir -p /usr/lib/python3.*/site-packages/proton_autogen
-          cp -r usr/lib/python3/dist-packages/proton_autogen \
-            /usr/lib/python3.*/site-packages/
+          SITE="$(python3 -c 'import sysconfig; print(sysconfig.get_path("purelib"))')"
+          mkdir -p "$SITE"
+          cp -r usr/lib/python3/dist-packages/proton_autogen "$SITE/"
+          echo "PYTHONPATH=$SITE" >> "$GITHUB_ENV"
 
       - name: Run gamescope tests only
         run: |
-          export PYTHONPATH=/usr/lib/python3.*/site-packages
           export PATH=/usr/bin:$PATH
           python -m pytest tests/test_gamescope.py -v
 
       - name: Run tests
         run: |
-          export PYTHONPATH=/usr/lib/python3.*/site-packages
           export PATH=/usr/bin:$PATH
           python3 -m pytest -v
