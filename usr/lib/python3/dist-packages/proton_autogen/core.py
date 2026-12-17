@@ -834,21 +834,27 @@ def base_env(enable_mangohud=False, enable_gamemode=False, enable_gamescope=Fals
     return env
 
 def get_exe_arch(path):
-    result = subprocess.run(
-        ["file", path],
-        capture_output=True,
-        text=True
-    )
+    """Architecture d'un exécutable Windows, lue dans son en-tête PE.
 
-    output = result.stdout.lower()
+    Sans dépendance externe (la commande `file` n'est pas installée partout).
+    Retourne "32bit", "64bit" ou "unknown" (fichier illisible ou non PE).
+    """
+    try:
+        with open(path, "rb") as exe:
+            dos_header = exe.read(64)
+            if len(dos_header) < 64 or dos_header[:2] != b"MZ":
+                return "unknown"
+            exe.seek(int.from_bytes(dos_header[60:64], "little"))
+            # Signature "PE\\0\\0" (4) + en-tête COFF (20) + magic (2)
+            pe_header = exe.read(26)
+    except OSError:
+        return "unknown"
 
-    if "pe32+" in output:
-        return "64bit"
+    if len(pe_header) < 26 or pe_header[:4] != b"PE\0\0":
+        return "unknown"
 
-    if "pe32" in output:
-        return "32bit"
-
-    return "unknown"
+    magic = int.from_bytes(pe_header[24:26], "little")
+    return {0x10B: "32bit", 0x20B: "64bit"}.get(magic, "unknown")
 
 
 def run_game_proton(exe_path, exe_type, proton,
