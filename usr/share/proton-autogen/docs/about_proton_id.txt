@@ -1,0 +1,77 @@
+# Jalur Proton
+
+Proton-autogen otomatis mencari instalasi Proton di beberapa direktori umum.
+
+## Jalur yang dicari otomatis
+
+### Steam
+
+Proton-autogen mencari di:
+
+~/.steam/root/compatibilitytools.d
+~/.steam/steam/compatibilitytools.d
+~/.local/share/Steam/compatibilitytools.d
+
+### Steam Runtime
+
+Instalasi Proton di direktori Steam berikut juga dicari:
+
+~/.steam/steam/steamapps/common
+~/.local/share/Steam/steamapps/common
+
+### Instalasi sistem
+
+Proton-autogen juga mencari instalasi tingkat sistem di:
+
+/usr/share/steam/compatibilitytools.d
+
+Lokasi ini umum dipakai distribusi seperti Arch Linux dan CachyOS.
+
+### Steam Flatpak
+
+Jika Steam dipasang lewat Flatpak, Proton-autogen otomatis mencari di:
+
+~/.var/app/com.valvesoftware.Steam/.local/share/Steam/compatibilitytools.d
+~/.var/app/com.valvesoftware.Steam/.steam/root/compatibilitytools.d
+
+## Menambahkan jalur khusus
+
+Jika Proton dipasang di direktori lain, tambahkan jalurnya ke:
+
+~/.config/proton-autogen/proton-autogen.conf
+
+Contoh:
+
+[proton]
+paths=~/Proton
+
+Beberapa jalur dapat ditambahkan dengan `;`, `:`, atau baris baru.
+
+Contoh:
+
+[proton]
+paths=~/Proton;~/Games/Proton;/opt/proton
+
+## Memeriksa jalur terdeteksi
+
+Untuk menampilkan jalur yang dipakai Proton-autogen:
+
+proton-autogen --proton-paths
+
+Untuk menampilkan versi Proton yang terdeteksi:
+
+proton-autogen --list-protons
+
+Untuk menjalankan diagnostik:
+
+proton-autogen --diag
+
+## Ringkasan
+
+Umumnya tidak diperlukan konfigurasi apa pun.
+
+Proton-autogen otomatis mendeteksi Steam, Steam Flatpak, Proton-GE, Proton-CachyOS, dan instalasi Proton tingkat sistem.
+
+Jika versi Proton Anda ada di lokasi khusus, cukup tambahkan jalurnya ke:
+
+~/.config/proton-autogen/proton-autogen.conf

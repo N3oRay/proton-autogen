@@ -63,6 +63,10 @@ _LANG_LABELS = {
     "vi": "Tiếng Việt",
     "bg": "Български",
     "th": "ไทย",
+    "tr": "Türkçe",
+    "id": "Bahasa Indonesia",
+    "cs": "Čeština",
+    "sv": "Svenska",
 }
 
 

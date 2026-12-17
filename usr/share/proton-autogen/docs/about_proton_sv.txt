@@ -1,0 +1,77 @@
+# Sökvägar till Proton
+
+Proton-autogen söker automatiskt efter Proton-installationer i flera vanliga mappar.
+
+## Sökvägar som genomsöks automatiskt
+
+### Steam
+
+Proton-autogen söker i:
+
+~/.steam/root/compatibilitytools.d
+~/.steam/steam/compatibilitytools.d
+~/.local/share/Steam/compatibilitytools.d
+
+### Steam Runtime
+
+Även Proton-installationer i följande Steam-mappar genomsöks:
+
+~/.steam/steam/steamapps/common
+~/.local/share/Steam/steamapps/common
+
+### Systeminstallation
+
+Proton-autogen söker även efter systemomfattande installationer i:
+
+/usr/share/steam/compatibilitytools.d
+
+Platsen används ofta av distributioner som Arch Linux och CachyOS.
+
+### Steam Flatpak
+
+Om Steam är installerat via Flatpak söker Proton-autogen automatiskt i:
+
+~/.var/app/com.valvesoftware.Steam/.local/share/Steam/compatibilitytools.d
+~/.var/app/com.valvesoftware.Steam/.steam/root/compatibilitytools.d
+
+## Lägga till en egen sökväg
+
+Om Proton ligger i en annan mapp kan du lägga till sökvägen i:
+
+~/.config/proton-autogen/proton-autogen.conf
+
+Exempel:
+
+[proton]
+paths=~/Proton
+
+Flera sökvägar kan anges med `;`, `:` eller ny rad.
+
+Exempel:
+
+[proton]
+paths=~/Proton;~/Games/Proton;/opt/proton
+
+## Kontrollera hittade sökvägar
+
+Visa sökvägarna som Proton-autogen använder:
+
+proton-autogen --proton-paths
+
+Visa hittade Proton-versioner:
+
+proton-autogen --list-protons
+
+Kör diagnostik:
+
+proton-autogen --diag
+
+## Sammanfattning
+
+Oftast behövs ingen konfiguration.
+
+Proton-autogen identifierar automatiskt Steam, Steam Flatpak, Proton-GE, Proton-CachyOS och systemomfattande Proton-installationer.
+
+Ligger din Proton-version på en egen plats lägger du bara till sökvägen i:
+
+~/.config/proton-autogen/proton-autogen.conf

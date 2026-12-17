@@ -1,0 +1,71 @@
+# Průvodce instalací Proton-CachyOS
+
+## PŘEDPOKLADY
+
+Než začnete, ověřte, že máte:
+
+* Kompatibilní distribuci Linuxu (Arch Linux, CachyOS nebo odvozenou od Archu).
+* Nainstalovaný Steam.
+* Funkční připojení k internetu.
+* Oprávnění správce (`sudo`).
+
+---
+
+## ZPŮSOB 1 – Instalace přes CachyOS Hello (doporučeno)
+
+Nejsnazší a doporučený způsob pro uživatele CachyOS.
+
+### Postup
+
+1. Otevřete **CachyOS Hello**.
+2. Přejděte do **Apps / Tweaks**.
+3. Klikněte na **Install Gaming Packages**.
+
+Automaticky se nainstalují tyto součásti:
+
+* Steam
+* Proton-CachyOS
+* MangoHud
+* Gamescope
+* Heroic Games Launcher
+* Lutris
+* Potřebné knihovny Vulkan
+
+### Ověření
+
+1. Pokud Steam běží, úplně jej ukončete.
+2. Spusťte Steam znovu.
+3. Přejděte do:
+
+```
+Steam
+└── Nastavení
+    └── Kompatibilita
+```
+
+4. Ověřte, že je **Proton-CachyOS** v seznamu nástrojů kompatibility.
+
+---
+
+## ZPŮSOB 2 – Instalace přes Pacman
+
+Chcete-li součásti instalovat ručně, použijte Pacman.
+
+### Instalace herních skupin balíčků
+
+```bash
+sudo pacman -S cachyos-gaming-meta
+sudo pacman -S cachyos-gaming-applications
+```
+
+### Instalace pouze Proton-CachyOS
+
+```bash
+sudo pacman -S proton-cachyos-slr
+```
+
+### Poznámka
+
+Doporučujeme variantu **Proton-CachyOS-SLR** (Steam Linux Runtime).
+
+Je lépe kompatibilní s hrami, které používají anti-cheat jako **Easy Anti-Cheat (EAC)** a **BattlEye**.

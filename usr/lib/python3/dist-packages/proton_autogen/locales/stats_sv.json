@@ -1,0 +1,16 @@
+{
+  "favorite": "Favorit",
+  "recent": "Nyligen spelat",
+  "gamemode": "GameMode aktiverat",
+  "gamescope": "GameScope aktiverat",
+  "mangohud": "MangoHud aktiverat",
+  "rookie": "Nybörjare (precis börjat)",
+  "casual": "Tillfällighetsspelare",
+  "gamer": "Erfaren spelare",
+  "heavy": "Hängiven spelare upptäckt",
+  "addict": "Skicka hjälp",
+  "night_owl": "Nyligen aktiv (nattuggla?)",
+  "veteran": "Legendarisk veteran",
+  "_error_title": "VARNING",
+  "_error_message": "Uppdatering av märken"
+}

@@ -1,0 +1,133 @@
+PROTON-AUTOGEN - HJÄLP
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+ANVÄNDNING
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+proton-autogen <fil.exe>
+proton-autogen run <fil.exe>
+proton-autogen add <fil.exe>
+proton-autogen edit <fil.exe>
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+INFORMATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+--ux        Grafiskt gränssnitt i GTK4
+--v         Visa version
+--about     Om Proton-Autogen
+--help      Visa denna hjälp
+--help-env  Hjälp om miljövariabler
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+PREFIXSYSTEMET
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEAM_COMPAT_DATA_PATH
+
+--pc        Eget prefix
+--pa        Automatiskt prefix (ett per program)
+--ps        Delat prefix
+standard    Huvudprefix
+
+Som standard använder Proton-Autogen det delade prefixet "main".
+Det rekommenderas för de flesta eftersom det är enkelt och lätt.
+
+Ett eget prefix per program rekommenderas i dessa fall:
+
+- Program som installerar körbibliotek (.NET, Visual C++ osv.)
+- Spel med anti-fusk eller känsliga skyddssystem
+- Program som ändrar mycket i Windows-registret
+- När ett program förstör eller smutsar ner huvudprefixet
+
+Använd --pa för att automatiskt skapa ett isolerat prefix för ett program.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEAM
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+proton-autogen install-steam     Installera Proton-Autogen som kompatibilitetsverktyg i Steam
+proton-autogen uninstall-steam   Ta bort det från Steam
+(finns även i menyn "Steam-konfiguration")
+
+Efter installationen väljer du Proton-Autogen i spelets Steam-egenskaper (Kompatibilitet). Steam startar sedan spelet via Proton-Autogen.
+
+Vilket prefix används?
+
+Ett spel körs alltid med det Proton-Autogen-prefix som är inställt i dess konfiguration ("Prefix" under "Redigera", "main" som standard), oavsett om det startas från Steam eller Proton-Autogen. Övriga alternativ (Proton, MangoHud, GameMode...) kommer också därifrån.
+Det prefix som Steam har för spelet (steamapps/compatdata/<AppID>) används INTE för att köra det. Det visas bara som Steam-prefix (skrivskyddat) under "Redigera".
+
+Spel som startas från Steam:
+
+- Första starten från Steam lägger till spelet i biblioteket med typen "Steam" (Steam-ikon; namn och AppID kommer från Steam).
+- Ett spel som redan finns i biblioteket ändras aldrig.
+- Omdistribuerbara paket och installationsprogram som Steam kör (Visual C++, DirectX, .NET...) läggs inte till.
+- Spel som lades till via Steam före den här funktionen saknar typen "Steam" (ingen automatisk migrering). Så här får de den: ta bort spelet från biblioteket (⋮ "Fler åtgärder" > "Ta bort spelet från biblioteket") och starta det igen från Steam. Inställningarna (Proton, prefix, alternativ) återställs: ange dem igen under "Redigera".
+- Vill du använda ett annat prefix för ett Steam-spel ändrar du "Prefix" under "Redigera".
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+PROFILER
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+--json-profile   Exportera profiler som JSON
+--profile dx11   Använd angiven profil
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+UPPTÄCKT
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+--list-protons   Lista hittade Proton-versioner
+--list-programs  Lista registrerade program
+--proton-paths   Visa hittade Proton-sökvägar
+--diag           Kör diagnostik
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+KÖRNING
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+proton-autogen game.exe
+proton-autogen run game.exe
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+ALTERNATIV
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+--debug       Aktivera felsökningsläge
+--verbose     Aktivera utförlig utdata
+--mangohud    Visa FPS och prestandainformation
+--gamemode    Optimera systemets prestanda
+--gamescope   Använd Gamescope
+--wine        Tvinga Wine
+--proton      Tvinga Proton
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+EXEMPEL
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+proton-autogen game.exe
+proton-autogen game.exe --gamemode --mangohud --gamescope
+
+# Inbyggt Gamescope
+proton-autogen game.exe --gamescope
+
+# Manuellt Gamescope (avancerat)
+gamescope -f -W 1280 -H 1024 -- proton-autogen game.exe
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+ANMÄRKNINGAR
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+- Väljer automatiskt den bästa Proton-versionen
+- Går automatiskt över till Wine om Proton saknas
+- Kompatibel med Steam, Flatpak och kompatibilitetsverktyg
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+MILJÖVARIABLER
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Följande variabler är valfria och kan hjälpa vid felsökning.
+
+SDL_VIDEODRIVER=x11
+    Tvingar SDL-program att använda X11.
+
+    Exempel:
+        SDL_VIDEODRIVER=x11 proton-autogen --ux
+
+SDL_VIDEODRIVER=wayland
+    Tvingar SDL-program att använda Wayland direkt.
+
+    Exempel:
+        SDL_VIDEODRIVER=wayland proton-autogen --ux
+
+Som standard väljer SDL själv den lämpligaste bakändan.
+Variablerna är avsedda för kompatibilitetstester och felsökning.

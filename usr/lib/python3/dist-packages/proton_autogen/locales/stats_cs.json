@@ -1,0 +1,16 @@
+{
+  "favorite": "Oblíbené",
+  "recent": "Nedávno hrané",
+  "gamemode": "GameMode zapnut",
+  "gamescope": "GameScope zapnut",
+  "mangohud": "MangoHud zapnut",
+  "rookie": "Začátečník (teprve začíná)",
+  "casual": "Příležitostný hráč",
+  "gamer": "Zkušený hráč",
+  "heavy": "Odhalen urputný hráč",
+  "addict": "Pošlete pomoc",
+  "night_owl": "Nedávno aktivní (noční sova?)",
+  "veteran": "Legendární veterán",
+  "_error_title": "VAROVÁNÍ",
+  "_error_message": "Aktualizace odznaků"
+}

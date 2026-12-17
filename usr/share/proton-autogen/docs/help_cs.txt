@@ -1,0 +1,133 @@
+PROTON-AUTOGEN - NÁPOVĚDA
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+POUŽITÍ
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+proton-autogen <soubor.exe>
+proton-autogen run <soubor.exe>
+proton-autogen add <soubor.exe>
+proton-autogen edit <soubor.exe>
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+INFORMACE
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+--ux        Grafické rozhraní GTK4
+--v         Zobrazit verzi
+--about     O aplikaci Proton-Autogen
+--help      Zobrazit tuto nápovědu
+--help-env  Nápověda k proměnným prostředí
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+SYSTÉM PREFIXŮ
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEAM_COMPAT_DATA_PATH
+
+--pc        Vlastní prefix
+--pa        Automatický prefix (jeden na aplikaci)
+--ps        Sdílený prefix
+výchozí     Hlavní prefix
+
+Ve výchozím stavu Proton-Autogen používá sdílený prefix "main".
+Pro většinu uživatelů je doporučený, protože je jednoduchý a nenáročný.
+
+Samostatný prefix pro aplikaci doporučujeme v těchto případech:
+
+- Aplikace instalující běhové knihovny (.NET, Visual C++ apod.)
+- Hry s anti-cheatem nebo citlivou ochranou
+- Aplikace, které výrazně upravují registr Windows
+- Když program rozbije nebo znečistí hlavní prefix
+
+Volbou --pa automaticky vytvoříte pro aplikaci izolovaný prefix.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEAM
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+proton-autogen install-steam     Nainstaluje Proton-Autogen jako nástroj kompatibility Steamu
+proton-autogen uninstall-steam   Odebere jej ze Steamu
+(také v nabídce "Konfigurace Steamu")
+
+Po instalaci vyberte Proton-Autogen ve vlastnostech hry ve Steamu (Kompatibilita). Steam pak hru spustí přes Proton-Autogen.
+
+Který prefix se použije?
+
+Hra vždy běží s prefixem Proton-Autogenu nastaveným v její konfiguraci ("Prefix" v "Upravit", výchozí "main"), ať ji spustíte ze Steamu, nebo z Proton-Autogenu. Z téže konfigurace pocházejí i ostatní volby (Proton, MangoHud, GameMode...).
+Prefix, který pro hru udržuje Steam (steamapps/compatdata/<AppID>), se ke spuštění NEPOUŽÍVÁ. V "Upravit" se jen zobrazuje jako prefix Steamu (pouze pro čtení).
+
+Hry spuštěné ze Steamu:
+
+- První spuštění ze Steamu přidá hru do knihovny s typem "Steam" (ikona Steamu; název a AppID dodá Steam).
+- Hra, která už v knihovně je, se nikdy nemění.
+- Distribuovatelné balíčky a instalátory spouštěné Steamem (Visual C++, DirectX, .NET...) se nepřidávají.
+- Hry přidané spuštěním ze Steamu před touto funkcí nemají typ "Steam" (bez automatického převodu). Chcete-li jim jej dát: odeberte hru z knihovny (⋮ "Další akce" > "Odebrat hru z knihovny") a znovu ji spusťte ze Steamu. Nastavení (Proton, prefix, volby) se vynuluje: nastavte je znovu v "Upravit".
+- Jiný prefix pro hru ze Steamu nastavíte změnou "Prefix" v "Upravit".
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+PROFILY
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+--json-profile   Exportovat profily jako JSON
+--profile dx11   Použít zadaný profil
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+ZJIŠŤOVÁNÍ
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+--list-protons   Vypsat nalezené verze Protonu
+--list-programs  Vypsat registrované programy
+--proton-paths   Zobrazit nalezené cesty k Protonu
+--diag           Spustit diagnostiku
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+SPUŠTĚNÍ
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+proton-autogen game.exe
+proton-autogen run game.exe
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+VOLBY
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+--debug       Zapnout režim ladění
+--verbose     Zapnout podrobný výstup
+--mangohud    Zobrazit FPS a údaje o výkonu
+--gamemode    Optimalizovat výkon systému
+--gamescope   Použít Gamescope
+--wine        Vynutit Wine
+--proton      Vynutit Proton
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+PŘÍKLADY
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+proton-autogen game.exe
+proton-autogen game.exe --gamemode --mangohud --gamescope
+
+# Vestavěný Gamescope
+proton-autogen game.exe --gamescope
+
+# Ruční Gamescope (pokročilé)
+gamescope -f -W 1280 -H 1024 -- proton-autogen game.exe
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+POZNÁMKY
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+- Automaticky vybírá nejlepší verzi Protonu
+- Není-li Proton dostupný, automaticky použije Wine
+- Kompatibilní se Steamem, Flatpakem a nástroji kompatibility
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+PROMĚNNÉ PROSTŘEDÍ
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Následující proměnné jsou volitelné a hodí se při řešení potíží.
+
+SDL_VIDEODRIVER=x11
+    Vynutí u aplikací SDL backend X11.
+
+    Příklad:
+        SDL_VIDEODRIVER=x11 proton-autogen --ux
+
+SDL_VIDEODRIVER=wayland
+    Vynutí u aplikací SDL nativní backend Wayland.
+
+    Příklad:
+        SDL_VIDEODRIVER=wayland proton-autogen --ux
+
+Ve výchozím stavu SDL vybírá nejvhodnější backend sama.
+Proměnné slouží k testování kompatibility a řešení potíží.

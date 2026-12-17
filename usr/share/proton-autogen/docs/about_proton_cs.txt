@@ -1,0 +1,77 @@
+# Cesty k Protonu
+
+Proton-autogen automaticky hledá instalace Protonu v několika běžných adresářích.
+
+## Automaticky prohledávané cesty
+
+### Steam
+
+Proton-autogen hledá v:
+
+~/.steam/root/compatibilitytools.d
+~/.steam/steam/compatibilitytools.d
+~/.local/share/Steam/compatibilitytools.d
+
+### Steam Runtime
+
+Prohledávají se i instalace Protonu v těchto adresářích Steamu:
+
+~/.steam/steam/steamapps/common
+~/.local/share/Steam/steamapps/common
+
+### Systémová instalace
+
+Proton-autogen hledá také systémové instalace v:
+
+/usr/share/steam/compatibilitytools.d
+
+Toto umístění běžně používají distribuce jako Arch Linux a CachyOS.
+
+### Steam Flatpak
+
+Je-li Steam nainstalován přes Flatpak, Proton-autogen automaticky hledá v:
+
+~/.var/app/com.valvesoftware.Steam/.local/share/Steam/compatibilitytools.d
+~/.var/app/com.valvesoftware.Steam/.steam/root/compatibilitytools.d
+
+## Přidání vlastní cesty
+
+Je-li Proton v jiném adresáři, přidejte cestu do:
+
+~/.config/proton-autogen/proton-autogen.conf
+
+Příklad:
+
+[proton]
+paths=~/Proton
+
+Více cest lze oddělit znakem `;`, `:` nebo novým řádkem.
+
+Příklad:
+
+[proton]
+paths=~/Proton;~/Games/Proton;/opt/proton
+
+## Kontrola nalezených cest
+
+Zobrazení cest používaných Proton-autogenem:
+
+proton-autogen --proton-paths
+
+Zobrazení nalezených verzí Protonu:
+
+proton-autogen --list-protons
+
+Spuštění diagnostiky:
+
+proton-autogen --diag
+
+## Shrnutí
+
+Ve většině případů není potřeba nic nastavovat.
+
+Proton-autogen automaticky rozpozná Steam, Steam Flatpak, Proton-GE, Proton-CachyOS i systémové instalace Protonu.
+
+Je-li vaše verze Protonu jinde, stačí přidat její cestu do:
+
+~/.config/proton-autogen/proton-autogen.conf

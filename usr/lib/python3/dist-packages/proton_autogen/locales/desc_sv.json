@@ -1,0 +1,14 @@
+{
+  "profile": "Anger körprofilen och optimeringarna för spelet (DX11, DX12, kompatibilitetslägen, äldre spel eller särskilda konfigurationer).",
+  "proton": "Proton-versionen som kör spelet i Linux. Olika versioner kan förbättra kompatibilitet eller prestanda eller lösa vissa problem.",
+  "show_performance": "Visar ett överlägg i spelet med FPS, CPU- och GPU-belastning, minnesanvändning och annan prestandastatistik.",
+  "optimize_performance": "Optimerar automatiskt systemets prestanda medan spelet körs genom att justera prioriteter och inställningar.",
+  "mangohud": "MangoHud är ett överlägg i spelet som visar FPS, CPU/GPU-belastning, temperaturer, minne och annan statistik i realtid.",
+  "gamemode": "GameMode är en systemtjänst som tillfälligt optimerar datorn medan ett spel körs för bättre prestanda och mindre hack.",
+  "gamescope": "Gamescope är en mikrokompositör som kör spel i en kontrollerad grafikmiljö. Den hanterar upplösning, helskärm och uppdateringsfrekvens och kan förbättra kompatibiliteten för vissa spel.",
+  "gpu": "Anger spelets GPU-optimeringsläge: auto (automatisk identifiering), safe (högsta kompatibilitet), balanced (balanserat) eller performance (högsta FPS).",
+  "prefix": "En separat miljö med Windows-konfigurationen, biblioteken och programmen för det här programmet. Varje miljö är isolerad för att undvika konflikter mellan spel.",
+  "prefix_short": "Skapa en separat miljö för det här programmet.",
+  "performance_overlay": "Visa prestanda (FPS, CPU, GPU)",
+  "system_optimization": "Optimera systemets prestanda"
+}

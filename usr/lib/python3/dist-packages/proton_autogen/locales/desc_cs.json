@@ -1,0 +1,14 @@
+{
+  "profile": "Určuje spouštěcí profil a optimalizace pro hru (DX11, DX12, režimy kompatibility, staré hry nebo zvláštní konfigurace).",
+  "proton": "Verze Protonu použitá ke spuštění hry v Linuxu. Různé verze mohou zlepšit kompatibilitu či výkon nebo opravit konkrétní potíže.",
+  "show_performance": "Zobrazí ve hře překryv s FPS, vytížením CPU a GPU, spotřebou paměti a dalšími údaji o výkonu.",
+  "optimize_performance": "Během hry automaticky optimalizuje výkon úpravou priorit a nastavení systému.",
+  "mangohud": "MangoHud je herní překryv, který v reálném čase zobrazuje FPS, vytížení CPU/GPU, teploty, paměť a další údaje.",
+  "gamemode": "GameMode je systémová služba, která během hry dočasně optimalizuje počítač, zvyšuje výkon a omezuje zadrhávání.",
+  "gamescope": "Gamescope je mikrokompozitor pro spouštění her v řízeném grafickém prostředí. Spravuje rozlišení, celou obrazovku a obnovovací frekvenci a u některých her zlepšuje kompatibilitu.",
+  "gpu": "Určuje režim optimalizace GPU: auto (automatická detekce), safe (maximální kompatibilita), balanced (vyvážené) nebo performance (maximální FPS).",
+  "prefix": "Samostatné prostředí s konfigurací Windows, knihovnami a aplikacemi tohoto programu. Každé prostředí je izolované, aby se hry neovlivňovaly.",
+  "prefix_short": "Vytvořit pro tuto aplikaci samostatné prostředí.",
+  "performance_overlay": "Zobrazit výkon (FPS, CPU, GPU)",
+  "system_optimization": "Optimalizovat výkon systému"
+}

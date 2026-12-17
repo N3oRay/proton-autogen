@@ -1,0 +1,37 @@
+legacy_layout=0
+
+### GÖRÜNÜM ###
+
+fps                 # FPS
+frame_timing        # Kare süresi / akıcılık
+frametime_color=00FF00
+vsync=0
+gpu_stats           # GPU istatistikleri
+cpu_stats           # CPU istatistikleri
+cpu_temp=1          # CPU sıcaklığı
+cpu_temp_color=00FF00,FFFF00,FF0000
+ram                 # RAM kullanımı
+gamemode            # GameMode durumu
+hud_compact         # Sıkışık görünüm
+
+fps_limit_method=early
+toggle_fps_limit=Shift_L+F1  # FPS sınırlayıcıyı aç/kapat
+
+network=enp4s0      # Ethernet ağı
+vram                # VRAM kullanımı
+
+vram_color=AD64C1
+gpu_color=55AAFF
+cpu_color=FFAA33
+ram_color=66DD66
+
+position=top-left
+toggle_hud=Shift_L+F12       # HUD'u göster/gizle
+background_alpha=0.15        # Arka plan saydamlığı
+font_size=12
+
+gpu_temp=1                   # GPU sıcaklığı
+gpu_temp_color=00FF00,FFFF00,FF0000
+
+# HUD dışında tutulan uygulamalar
+blacklist=protonplus,lsfg-vk-ui,bazzar,gnome-calculator,pamac-manager,lact,ghb,bitwig-studio,ptyxis,yumex

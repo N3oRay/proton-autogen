@@ -1,0 +1,14 @@
+{
+  "profile": "Menentukan profil eksekusi dan optimasi untuk game (DX11, DX12, mode kompatibilitas, game lama, atau konfigurasi khusus).",
+  "proton": "Versi Proton yang dipakai untuk menjalankan game di Linux. Versi berbeda dapat meningkatkan kompatibilitas, kinerja, atau memperbaiki masalah tertentu.",
+  "show_performance": "Menampilkan overlay di dalam game berisi FPS, penggunaan CPU dan GPU, pemakaian memori, dan statistik kinerja lainnya.",
+  "optimize_performance": "Otomatis mengoptimalkan kinerja sistem selama game berjalan dengan menyesuaikan prioritas dan pengaturan sistem.",
+  "mangohud": "MangoHud adalah overlay dalam game yang menampilkan FPS, penggunaan CPU/GPU, suhu, pemakaian memori, dan statistik lain secara langsung.",
+  "gamemode": "GameMode adalah layanan sistem yang sementara mengoptimalkan komputer selama game berjalan untuk meningkatkan kinerja dan mengurangi sendatan.",
+  "gamescope": "Gamescope adalah mikro-kompositor untuk menjalankan game di lingkungan grafis terkendali. Ia mengatur resolusi, layar penuh, laju penyegaran, dan dapat meningkatkan kompatibilitas sejumlah game.",
+  "gpu": "Menentukan mode optimasi GPU untuk game: auto (deteksi otomatis), safe (kompatibilitas maksimum), balanced (seimbang), atau performance (FPS maksimum).",
+  "prefix": "Lingkungan terpisah berisi konfigurasi Windows, pustaka, dan aplikasi yang dipakai program ini. Tiap lingkungan terisolasi agar game tidak saling bentrok.",
+  "prefix_short": "Buat lingkungan terpisah untuk aplikasi ini.",
+  "performance_overlay": "Tampilkan kinerja (FPS, CPU, GPU)",
+  "system_optimization": "Optimalkan kinerja sistem"
+}

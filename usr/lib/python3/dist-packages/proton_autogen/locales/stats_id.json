@@ -1,0 +1,16 @@
+{
+  "favorite": "Favorit",
+  "recent": "Baru dimainkan",
+  "gamemode": "GameMode aktif",
+  "gamescope": "GameScope aktif",
+  "mangohud": "MangoHud aktif",
+  "rookie": "Pemula (baru mulai)",
+  "casual": "Pemain santai",
+  "gamer": "Pemain berpengalaman",
+  "heavy": "Pemain ambisius terdeteksi",
+  "addict": "Tolong, kirim bantuan",
+  "night_owl": "Baru aktif (burung malam?)",
+  "veteran": "Veteran legendaris",
+  "_error_title": "PERINGATAN",
+  "_error_message": "Pembaruan lencana"
+}

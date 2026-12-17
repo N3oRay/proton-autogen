@@ -1,0 +1,16 @@
+{
+  "favorite": "Favori",
+  "recent": "Son oynanan",
+  "gamemode": "GameMode etkin",
+  "gamescope": "GameScope etkin",
+  "mangohud": "MangoHud etkin",
+  "rookie": "Acemi (yeni başladı)",
+  "casual": "Arada bir oynayan",
+  "gamer": "Deneyimli oyuncu",
+  "heavy": "Hırslı oyuncu tespit edildi",
+  "addict": "İmdat çağırın",
+  "night_owl": "Yakın zamanda etkin (gece kuşu?)",
+  "veteran": "Efsanevi kıdemli",
+  "_error_title": "UYARI",
+  "_error_message": "Rozet güncellemeleri"
+}

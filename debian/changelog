@@ -1,6 +1,7 @@
 proton-autogen (3.4.8) noble; urgency=medium
 
   * Thanks to all users and contributors for their continued support, feedback and bug reports.
+  * Turkish, Indonesian, Czech and Swedish translations and documentation.
   * Added Steam integration with automatic game detection and prefix identification.
   * Added the ability to export games to Bottles and Lutris.
   * Added a context menu with options to open the game folder or remove games from the library.

@@ -1,0 +1,77 @@
+# Proton Yolları
+
+Proton-autogen, Proton kurulumlarını birkaç yaygın dizinde otomatik olarak arar.
+
+## Otomatik aranan yollar
+
+### Steam
+
+Proton-autogen şuralarda arar:
+
+~/.steam/root/compatibilitytools.d
+~/.steam/steam/compatibilitytools.d
+~/.local/share/Steam/compatibilitytools.d
+
+### Steam Runtime
+
+Aşağıdaki Steam dizinlerindeki Proton kurulumları da aranır:
+
+~/.steam/steam/steamapps/common
+~/.local/share/Steam/steamapps/common
+
+### Sistem kurulumu
+
+Proton-autogen sistem genelindeki kurulumları da şurada arar:
+
+/usr/share/steam/compatibilitytools.d
+
+Bu konum genellikle Arch Linux ve CachyOS gibi dağıtımlarca kullanılır.
+
+### Steam Flatpak
+
+Steam Flatpak ile kuruluysa Proton-autogen otomatik olarak şuralarda arar:
+
+~/.var/app/com.valvesoftware.Steam/.local/share/Steam/compatibilitytools.d
+~/.var/app/com.valvesoftware.Steam/.steam/root/compatibilitytools.d
+
+## Özel yol ekleme
+
+Proton başka bir dizine kuruluysa yolu şu dosyaya ekleyebilirsiniz:
+
+~/.config/proton-autogen/proton-autogen.conf
+
+Örnek:
+
+[proton]
+paths=~/Proton
+
+Birden fazla yol `;`, `:` veya yeni satır ile eklenebilir.
+
+Örnek:
+
+[proton]
+paths=~/Proton;~/Games/Proton;/opt/proton
+
+## Algılanan yolları denetleme
+
+Proton-autogen'in kullandığı yolları görmek için:
+
+proton-autogen --proton-paths
+
+Algılanan Proton sürümlerini görmek için:
+
+proton-autogen --list-protons
+
+Tanılama çalıştırmak için:
+
+proton-autogen --diag
+
+## Özet
+
+Çoğu durumda yapılandırma gerekmez.
+
+Proton-autogen Steam, Steam Flatpak, Proton-GE, Proton-CachyOS ve sistem genelindeki Proton kurulumlarını otomatik algılar.
+
+Proton sürümünüz özel bir konumdaysa yolunu şu dosyaya eklemeniz yeterlidir:
+
+~/.config/proton-autogen/proton-autogen.conf

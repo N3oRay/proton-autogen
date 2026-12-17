@@ -1,0 +1,133 @@
+PROTON-AUTOGEN - BANTUAN
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+PEMAKAIAN
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+proton-autogen <berkas.exe>
+proton-autogen run <berkas.exe>
+proton-autogen add <berkas.exe>
+proton-autogen edit <berkas.exe>
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+INFORMASI
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+--ux        Antarmuka grafis GTK4
+--v         Tampilkan versi
+--about     Tentang Proton-Autogen
+--help      Tampilkan bantuan ini
+--help-env  Bantuan variabel lingkungan
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+SISTEM PREFIX
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEAM_COMPAT_DATA_PATH
+
+--pc        Prefix khusus
+--pa        Prefix otomatis (satu per aplikasi)
+--ps        Prefix bersama
+bawaan      Prefix utama
+
+Secara bawaan, Proton-Autogen memakai prefix bersama "main".
+Mode ini disarankan bagi sebagian besar pengguna karena sederhana dan ringan.
+
+Prefix tersendiri per aplikasi disarankan pada kasus berikut:
+
+- Aplikasi yang memasang runtime (.NET, Visual C++, dll.)
+- Game dengan anti-cheat atau sistem perlindungan sensitif
+- Aplikasi yang banyak mengubah registri Windows
+- Saat suatu program merusak atau mengotori prefix utama
+
+Gunakan --pa untuk otomatis membuat prefix terisolasi bagi aplikasi.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEAM
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+proton-autogen install-steam     Pasang Proton-Autogen sebagai alat kompatibilitas Steam
+proton-autogen uninstall-steam   Hapus dari Steam
+(tersedia juga di menu "Konfigurasi Steam")
+
+Setelah terpasang, pilih Proton-Autogen di properti Steam suatu game (Kompatibilitas). Steam lalu meluncurkan game melalui Proton-Autogen.
+
+Prefix mana yang dipakai?
+
+Game selalu berjalan dengan prefix Proton-Autogen yang diatur di konfigurasinya ("Prefix" di "Sunting", bawaan "main"), baik diluncurkan dari Steam maupun dari Proton-Autogen. Opsi lainnya (Proton, MangoHud, GameMode...) juga berasal dari konfigurasi itu.
+Prefix yang disimpan Steam untuk game (steamapps/compatdata/<AppID>) TIDAK dipakai untuk menjalankannya. Hanya ditampilkan sebagai prefix Steam (hanya baca) di "Sunting".
+
+Game yang diluncurkan dari Steam:
+
+- Peluncuran pertama dari Steam menambahkan game ke pustaka dengan jenis "Steam" (ikon Steam; nama dan AppID dari Steam).
+- Game yang sudah ada di pustaka tidak pernah diubah.
+- Paket redistributable dan pemasang yang dijalankan Steam (Visual C++, DirectX, .NET...) tidak ditambahkan.
+- Game yang ditambahkan lewat Steam sebelum fitur ini tidak memiliki jenis "Steam" (tanpa migrasi otomatis). Untuk memberikannya: hapus game dari pustaka (⋮ "Tindakan lainnya" > "Hapus game dari pustaka"), lalu luncurkan lagi dari Steam. Pengaturannya (Proton, prefix, opsi) diatur ulang: tetapkan lagi di "Sunting".
+- Untuk memakai prefix lain pada game Steam, ubah "Prefix" di "Sunting".
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+PROFIL
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+--json-profile   Ekspor profil sebagai JSON
+--profile dx11   Gunakan profil yang ditentukan
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+PENEMUAN
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+--list-protons   Daftar versi Proton terdeteksi
+--list-programs  Daftar program terdaftar
+--proton-paths   Tampilkan jalur Proton terdeteksi
+--diag           Jalankan diagnostik
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+EKSEKUSI
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+proton-autogen game.exe
+proton-autogen run game.exe
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+OPSI
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+--debug       Aktifkan mode debug
+--verbose     Aktifkan keluaran terperinci
+--mangohud    Tampilkan FPS dan informasi kinerja
+--gamemode    Optimalkan kinerja sistem
+--gamescope   Gunakan Gamescope
+--wine        Paksa Wine
+--proton      Paksa Proton
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+CONTOH
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+proton-autogen game.exe
+proton-autogen game.exe --gamemode --mangohud --gamescope
+
+# Gamescope bawaan
+proton-autogen game.exe --gamescope
+
+# Gamescope manual (lanjutan)
+gamescope -f -W 1280 -H 1024 -- proton-autogen game.exe
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+CATATAN
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+- Otomatis memilih versi Proton terbaik
+- Otomatis beralih ke Wine jika Proton tidak tersedia
+- Kompatibel dengan Steam, Flatpak, dan alat kompatibilitas
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+VARIABEL LINGKUNGAN
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Variabel berikut opsional dan berguna untuk pemecahan masalah.
+
+SDL_VIDEODRIVER=x11
+    Memaksa aplikasi SDL memakai backend X11.
+
+    Contoh:
+        SDL_VIDEODRIVER=x11 proton-autogen --ux
+
+SDL_VIDEODRIVER=wayland
+    Memaksa aplikasi SDL memakai backend Wayland asli.
+
+    Contoh:
+        SDL_VIDEODRIVER=wayland proton-autogen --ux
+
+Secara bawaan, SDL memilih sendiri backend yang paling sesuai.
+Variabel ini ditujukan untuk uji kompatibilitas dan pemecahan masalah.

@@ -1,0 +1,14 @@
+{
+  "profile": "Oyuna uygulanan çalıştırma profilini ve iyileştirmeleri belirler (DX11, DX12, uyumluluk modları, eski oyunlar veya özel yapılandırmalar).",
+  "proton": "Oyunu Linux'ta çalıştırmak için kullanılan Proton sürümü. Farklı sürümler uyumluluğu veya performansı artırabilir ya da belirli sorunları giderebilir.",
+  "show_performance": "Oyun içinde FPS, CPU ve GPU kullanımı, bellek tüketimi ve diğer performans istatistiklerini gösteren bir katman açar.",
+  "optimize_performance": "Oyun çalışırken öncelikleri ve sistem ayarlarını düzenleyerek performansı otomatik iyileştirir.",
+  "mangohud": "MangoHud; FPS, CPU/GPU kullanımı, sıcaklıklar, bellek kullanımı ve diğer istatistikleri gerçek zamanlı gösteren oyun içi bir katmandır.",
+  "gamemode": "GameMode, performansı artırmak ve takılmaları azaltmak için oyun çalışırken bilgisayarınızı geçici olarak iyileştiren bir sistem hizmetidir.",
+  "gamescope": "Gamescope, oyunları denetimli bir grafik ortamında çalıştıran bir mikro birleştiricidir. Çözünürlüğü, tam ekranı ve yenileme hızını yönetir; bazı oyunlarda uyumluluğu artırabilir.",
+  "gpu": "Oyunun kullandığı GPU iyileştirme modunu belirler: auto (otomatik algılama), safe (en yüksek uyumluluk), balanced (dengeli) veya performance (en yüksek FPS).",
+  "prefix": "Bu programın kullandığı Windows yapılandırmasını, kitaplıkları ve uygulamaları içeren ayrı bir ortam. Oyunlar arasında çakışmayı önlemek için her ortam yalıtılmıştır.",
+  "prefix_short": "Bu uygulama için ayrı bir ortam oluştur.",
+  "performance_overlay": "Performansı göster (FPS, CPU, GPU)",
+  "system_optimization": "Sistem performansını iyileştir"
+}

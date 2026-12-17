@@ -1,0 +1,71 @@
+# Proton-CachyOS Kurulum Kılavuzu
+
+## ÖN KOŞULLAR
+
+Başlamadan önce şunlara sahip olduğunuzdan emin olun:
+
+* Uyumlu bir Linux dağıtımı (Arch Linux, CachyOS veya Arch tabanlı bir türev).
+* Kurulu Steam.
+* Etkin internet bağlantısı.
+* Yönetici yetkisi (`sudo`).
+
+---
+
+## YÖNTEM 1 – CachyOS Hello ile kurulum (Önerilen)
+
+CachyOS kullanıcıları için en kolay ve önerilen yöntemdir.
+
+### Adımlar
+
+1. **CachyOS Hello**'yu açın.
+2. **Apps / Tweaks** bölümüne gidin.
+3. **Install Gaming Packages** düğmesine tıklayın.
+
+Şu bileşenler otomatik kurulur:
+
+* Steam
+* Proton-CachyOS
+* MangoHud
+* Gamescope
+* Heroic Games Launcher
+* Lutris
+* Gerekli Vulkan kitaplıkları
+
+### Doğrulama
+
+1. Steam çalışıyorsa tamamen kapatın.
+2. Steam'i yeniden başlatın.
+3. Şuraya gidin:
+
+```
+Steam
+└── Ayarlar
+    └── Uyumluluk
+```
+
+4. **Proton-CachyOS**'un uyumluluk araçları listesinde göründüğünü doğrulayın.
+
+---
+
+## YÖNTEM 2 – Pacman ile kurulum
+
+Bileşenleri elle kurmak isterseniz Pacman kullanın.
+
+### Oyun paket gruplarını kurun
+
+```bash
+sudo pacman -S cachyos-gaming-meta
+sudo pacman -S cachyos-gaming-applications
+```
+
+### Yalnızca Proton-CachyOS kurun
+
+```bash
+sudo pacman -S proton-cachyos-slr
+```
+
+### Not
+
+**Proton-CachyOS-SLR** (Steam Linux Runtime) sürümü önerilir.
+
+**Easy Anti-Cheat (EAC)** ve **BattlEye** gibi hile önleme çözümleri kullanan oyunlarla daha iyi uyumluluk sağlar.

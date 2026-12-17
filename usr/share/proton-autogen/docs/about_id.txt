@@ -1,0 +1,41 @@
+PROTON-AUTOGEN
+
+Jalankan aplikasi Windows di Linux dengan Proton —
+tanpa pengaturan Steam atau konfigurasi manual.
+
+Otomatis mendeteksi versi Proton terbaik yang tersedia,
+mengatur lingkungan runtime,
+memuat profil per aplikasi, dan beralih
+ke Wine bila diperlukan.
+
+────────────────────────
+SOROTAN
+────────────────────────
+✓ Tanpa konfigurasi Steam
+✓ Deteksi Proton otomatis
+✓ Dukungan GE-Proton & Proton-CachyOS
+✓ Cadangan Wine yang cerdas
+✓ Profil per aplikasi
+✓ Integrasi GameScope, GameMode & MangoHud
+✓ Kompatibel dengan Steam, Flatpak & native
+✓ Ringan dan minim dependensi
+
+────────────────────────
+PEMBUAT
+────────────────────────
+N3oray
+
+────────────────────────
+LISENSI
+────────────────────────
+MIT
+
+────────────────────────
+REPOSITORI
+────────────────────────
+https://github.com/N3oRay/proton-autogen
+
+────────────────────────
+PPA
+────────────────────────
+sudo add-apt-repository ppa:n3oray/proton-autogen

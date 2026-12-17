@@ -1,0 +1,71 @@
+# Panduan Instalasi Proton-CachyOS
+
+## PRASYARAT
+
+Sebelum mulai, pastikan Anda memiliki:
+
+* Distribusi Linux yang kompatibel (Arch Linux, CachyOS, atau turunan Arch).
+* Steam terpasang.
+* Koneksi internet aktif.
+* Hak administrator (`sudo`).
+
+---
+
+## METODE 1 – Pasang lewat CachyOS Hello (Disarankan)
+
+Cara termudah dan disarankan bagi pengguna CachyOS.
+
+### Langkah
+
+1. Buka **CachyOS Hello**.
+2. Masuk ke **Apps / Tweaks**.
+3. Klik **Install Gaming Packages**.
+
+Komponen berikut akan dipasang otomatis:
+
+* Steam
+* Proton-CachyOS
+* MangoHud
+* Gamescope
+* Heroic Games Launcher
+* Lutris
+* Pustaka Vulkan yang diperlukan
+
+### Verifikasi
+
+1. Tutup Steam sepenuhnya jika sedang berjalan.
+2. Jalankan Steam lagi.
+3. Buka:
+
+```
+Steam
+└── Pengaturan
+    └── Kompatibilitas
+```
+
+4. Pastikan **Proton-CachyOS** muncul dalam daftar alat kompatibilitas.
+
+---
+
+## METODE 2 – Pasang dengan Pacman
+
+Jika ingin memasang komponen secara manual, gunakan Pacman.
+
+### Pasang kelompok paket Gaming
+
+```bash
+sudo pacman -S cachyos-gaming-meta
+sudo pacman -S cachyos-gaming-applications
+```
+
+### Pasang Proton-CachyOS saja
+
+```bash
+sudo pacman -S proton-cachyos-slr
+```
+
+### Catatan
+
+Varian **Proton-CachyOS-SLR** (Steam Linux Runtime) disarankan.
+
+Varian ini lebih kompatibel dengan game yang memakai anti-cheat seperti **Easy Anti-Cheat (EAC)** dan **BattlEye**.

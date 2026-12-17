@@ -4,9 +4,17 @@ Type=Application
 
 Name=Proton-Autogen
 Name[fr]=Proton-Autogen
+Name[tr]=Proton-Autogen
+Name[id]=Proton-Autogen
+Name[cs]=Proton-Autogen
+Name[sv]=Proton-Autogen
 
 Comment=Manage and run Windows games with Proton and per-game optimization
 Comment[fr]=Gérer et exécuter des jeux Windows avec Proton et des optimisations par jeu
+Comment[tr]=Windows oyunlarını Proton ile oyuna özel iyileştirmelerle yönetin ve çalıştırın
+Comment[id]=Kelola dan jalankan game Windows dengan Proton beserta optimasi per game
+Comment[cs]=Spravujte a spouštějte hry pro Windows přes Proton s optimalizacemi pro každou hru
+Comment[sv]=Hantera och kör Windows-spel med Proton och optimeringar per spel
 
 Exec=proton-autogen --ux
 Icon=io.github.N3oRay.ProtonAutogen

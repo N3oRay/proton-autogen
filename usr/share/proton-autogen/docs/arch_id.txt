@@ -1,0 +1,61 @@
+## Prasyarat
+
+Proton-autogen mengandalkan beberapa alat yang sudah ada dan berperan
+sebagai pengatur untuk mempermudah pemasangan dan pemakaiannya.
+
+Untuk lingkungan Proton yang lengkap, disarankan memasang:
+
+- Steam
+- GameMode
+- MangoHud
+- ProtonUp-Qt
+
+Instalasi (Arch Linux / CachyOS)
+--------------------------------
+
+1. Sinkronkan sistem
+
+    sudo pacman -Syu
+
+2. Pasang paket yang diperlukan
+
+    sudo pacman -S steam gamemode mangohud protonup-qt
+
+Opsi peluncuran Steam
+---------------------
+
+Aktifkan GameMode:
+
+    gamemoderun %command%
+
+Aktifkan MangoHud:
+
+    mangohud %command%
+
+Aktifkan keduanya:
+
+    mangohud gamemoderun %command%
+
+Opsional
+--------
+
+Jalankan ProtonUp-Qt, pilih Steam, lalu pasang versi terbaru
+Proton-GE.
+
+Manfaat
+-------
+
+- GameMode: Otomatis mengoptimalkan kinerja CPU saat bermain.
+- MangoHud: Menampilkan FPS dan statistik sistem di dalam game.
+- ProtonUp-Qt: Memasang dan mengelola versi Proton-GE dengan mudah.
+
+Setelah alat ini terpasang, Proton-autogen dapat mengelola lingkungan
+Proton secara otomatis dan meluncurkan aplikasi Windows Anda.
+
+Susunan minimum yang disarankan:
+
+- ProtonUp-Qt
+- Proton-autogen
+
+Alat lainnya opsional tetapi disarankan untuk kinerja
+dan pemantauan yang lebih baik.

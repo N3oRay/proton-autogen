@@ -1,0 +1,41 @@
+PROTON-AUTOGEN
+
+Kör Windows-program i Linux med Proton —
+utan Steam-inställningar eller manuell konfiguration.
+
+Hittar automatiskt den bästa tillgängliga
+Proton-versionen, ställer in körmiljön,
+läser in profiler per program och går
+över till Wine när det behövs.
+
+────────────────────────
+HÖJDPUNKTER
+────────────────────────
+✓ Ingen Steam-konfiguration
+✓ Automatisk identifiering av Proton
+✓ Stöd för GE-Proton och Proton-CachyOS
+✓ Smart reservläge med Wine
+✓ Profiler per program
+✓ Integration med GameScope, GameMode och MangoHud
+✓ Kompatibel med Steam, Flatpak och inbyggt
+✓ Lätt och med få beroenden
+
+────────────────────────
+UPPHOVSPERSON
+────────────────────────
+N3oray
+
+────────────────────────
+LICENS
+────────────────────────
+MIT
+
+────────────────────────
+KODFÖRRÅD
+────────────────────────
+https://github.com/N3oRay/proton-autogen
+
+────────────────────────
+PPA
+────────────────────────
+sudo add-apt-repository ppa:n3oray/proton-autogen

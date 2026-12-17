@@ -1,0 +1,61 @@
+## Ön koşullar
+
+Proton-autogen mevcut birkaç araca dayanır ve bunların kurulumunu
+ve kullanımını kolaylaştıran bir düzenleyici olarak çalışır.
+
+Eksiksiz bir Proton ortamı için şunları kurmanız önerilir:
+
+- Steam
+- GameMode
+- MangoHud
+- ProtonUp-Qt
+
+Kurulum (Arch Linux / CachyOS)
+------------------------------
+
+1. Sisteminizi eşitleyin
+
+    sudo pacman -Syu
+
+2. Gerekli paketleri kurun
+
+    sudo pacman -S steam gamemode mangohud protonup-qt
+
+Steam başlatma seçenekleri
+--------------------------
+
+GameMode'u etkinleştirme:
+
+    gamemoderun %command%
+
+MangoHud'u etkinleştirme:
+
+    mangohud %command%
+
+İkisini birlikte etkinleştirme:
+
+    mangohud gamemoderun %command%
+
+İsteğe bağlı
+------------
+
+ProtonUp-Qt'yi açın, Steam'i seçin ve Proton-GE'nin en son
+sürümünü kurun.
+
+Yararları
+---------
+
+- GameMode: Oyun sırasında CPU performansını otomatik iyileştirir.
+- MangoHud: Oyun içinde FPS ve sistem istatistiklerini gösterir.
+- ProtonUp-Qt: Proton-GE sürümlerini kolayca kurar ve yönetir.
+
+Bu araçlar kurulduktan sonra Proton-autogen Proton ortamınızı
+otomatik yönetip Windows uygulamalarınızı başlatabilir.
+
+Önerilen en az kurulum:
+
+- ProtonUp-Qt
+- Proton-autogen
+
+Diğer araçlar isteğe bağlıdır ancak daha iyi performans
+ve izleme için önerilir.

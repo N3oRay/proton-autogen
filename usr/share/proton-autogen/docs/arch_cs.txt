@@ -1,0 +1,61 @@
+## Předpoklady
+
+Proton-autogen využívá několik existujících nástrojů a slouží jako
+prostředník, který zjednodušuje jejich instalaci a používání.
+
+Pro úplné prostředí Protonu doporučujeme nainstalovat:
+
+- Steam
+- GameMode
+- MangoHud
+- ProtonUp-Qt
+
+Instalace (Arch Linux / CachyOS)
+--------------------------------
+
+1. Synchronizujte systém
+
+    sudo pacman -Syu
+
+2. Nainstalujte potřebné balíčky
+
+    sudo pacman -S steam gamemode mangohud protonup-qt
+
+Volby spuštění ve Steamu
+------------------------
+
+Zapnutí GameMode:
+
+    gamemoderun %command%
+
+Zapnutí MangoHud:
+
+    mangohud %command%
+
+Zapnutí obojího:
+
+    mangohud gamemoderun %command%
+
+Volitelné
+---------
+
+Spusťte ProtonUp-Qt, vyberte Steam a nainstalujte nejnovější
+verzi Proton-GE.
+
+Přínosy
+-------
+
+- GameMode: Při hraní automaticky optimalizuje výkon CPU.
+- MangoHud: Zobrazuje ve hře FPS a systémové statistiky.
+- ProtonUp-Qt: Snadno instaluje a spravuje verze Proton-GE.
+
+Po instalaci těchto nástrojů dokáže Proton-autogen automaticky
+spravovat prostředí Protonu a spouštět vaše aplikace pro Windows.
+
+Doporučené minimum:
+
+- ProtonUp-Qt
+- Proton-autogen
+
+Ostatní nástroje jsou volitelné, ale doporučené pro lepší
+výkon a sledování.

@@ -1,0 +1,133 @@
+PROTON-AUTOGEN - YARDIM
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+KULLANIM
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+proton-autogen <dosya.exe>
+proton-autogen run <dosya.exe>
+proton-autogen add <dosya.exe>
+proton-autogen edit <dosya.exe>
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+BİLGİ
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+--ux        GTK4 grafik arayüzü
+--v         Sürümü göster
+--about     Proton-Autogen hakkında
+--help      Bu yardımı göster
+--help-env  Ortam değişkenleri yardımı
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+PREFIX SİSTEMİ
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEAM_COMPAT_DATA_PATH
+
+--pc        Özel prefix
+--pa        Otomatik prefix (uygulama başına bir tane)
+--ps        Paylaşılan prefix
+varsayılan  Ana prefix
+
+Proton-Autogen varsayılan olarak paylaşılan "main" prefix'ini kullanır.
+Basit ve hafif olduğu için çoğu kullanıcıya önerilen mod budur.
+
+Şu durumlarda uygulamaya özel prefix önerilir:
+
+- Çalışma zamanı bileşeni kuran uygulamalar (.NET, Visual C++ vb.)
+- Hile önleme veya hassas koruma sistemi olan oyunlar
+- Windows kayıt defterini yoğun değiştiren uygulamalar
+- Bir program ana prefix'i bozduğunda veya kirlettiğinde
+
+Bir uygulama için yalıtılmış prefix oluşturmak için --pa kullanın.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEAM
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+proton-autogen install-steam     Proton-Autogen'i Steam uyumluluk aracı olarak kurar
+proton-autogen uninstall-steam   Steam'den kaldırır
+("Steam yapılandırması" menüsünde de bulunur)
+
+Kurulumdan sonra oyunun Steam özelliklerinde (Uyumluluk) Proton-Autogen'i seçin. Steam oyunu Proton-Autogen üzerinden başlatır.
+
+Hangi prefix kullanılır?
+
+Oyun, Steam'den de Proton-Autogen'den de başlatılsa her zaman yapılandırmasındaki Proton-Autogen prefix'iyle çalışır ("Düzenle" içinde "Prefix", varsayılan "main"). Diğer seçenekleri (Proton, MangoHud, GameMode...) de aynı yapılandırmadan gelir.
+Steam'in oyun için tuttuğu prefix (steamapps/compatdata/<AppID>) oyunu çalıştırmak için KULLANILMAZ. Yalnızca "Düzenle" içinde Steam prefix'i olarak (salt okunur) gösterilir.
+
+Steam'den başlatılan oyunlar:
+
+- Steam'den ilk başlatma oyunu kütüphaneye "Steam" türüyle ekler (Steam simgesi; ad ve AppID Steam'den gelir).
+- Kütüphanede zaten olan bir oyun asla değiştirilmez.
+- Steam'in çalıştırdığı yeniden dağıtılabilir paketler ve yükleyiciler (Visual C++, DirectX, .NET...) eklenmez.
+- Bu özellikten önce Steam başlatmasıyla eklenen oyunlarda "Steam" türü yoktur (otomatik geçiş yapılmaz). Eklemek için oyunu kütüphaneden kaldırın (⋮ "Diğer işlemler" > "Oyunu kütüphaneden kaldır"), sonra Steam'den yeniden başlatın. Ayarları (Proton, prefix, seçenekler) sıfırlanır: "Düzenle" içinde yeniden ayarlayın.
+- Bir Steam oyunu için başka prefix kullanmak isterseniz "Düzenle" içinde "Prefix" değerini değiştirin.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+PROFİLLER
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+--json-profile   Profilleri JSON olarak dışa aktarır
+--profile dx11   Belirtilen profili kullanır
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+KEŞİF
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+--list-protons   Algılanan Proton sürümlerini listeler
+--list-programs  Kayıtlı programları listeler
+--proton-paths   Algılanan Proton yollarını gösterir
+--diag           Tanılama çalıştırır
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+ÇALIŞTIRMA
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+proton-autogen game.exe
+proton-autogen run game.exe
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+SEÇENEKLER
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+--debug       Hata ayıklama modunu açar
+--verbose     Ayrıntılı çıktıyı açar
+--mangohud    FPS ve performans bilgisini gösterir
+--gamemode    Sistem performansını iyileştirir
+--gamescope   Gamescope kullanır
+--wine        Wine'ı zorlar
+--proton      Proton'u zorlar
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+ÖRNEKLER
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+proton-autogen game.exe
+proton-autogen game.exe --gamemode --mangohud --gamescope
+
+# Yerleşik Gamescope
+proton-autogen game.exe --gamescope
+
+# Elle Gamescope (ileri düzey)
+gamescope -f -W 1280 -H 1024 -- proton-autogen game.exe
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+NOTLAR
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+- En iyi Proton sürümünü otomatik seçer
+- Proton yoksa otomatik olarak Wine'a döner
+- Steam, Flatpak ve uyumluluk araçlarıyla uyumludur
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+ORTAM DEĞİŞKENLERİ
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Aşağıdaki değişkenler isteğe bağlıdır ve sorun giderirken yararlı olabilir.
+
+SDL_VIDEODRIVER=x11
+    SDL uygulamalarını X11 arka ucunu kullanmaya zorlar.
+
+    Örnek:
+        SDL_VIDEODRIVER=x11 proton-autogen --ux
+
+SDL_VIDEODRIVER=wayland
+    SDL uygulamalarını yerel Wayland arka ucunu kullanmaya zorlar.
+
+    Örnek:
+        SDL_VIDEODRIVER=wayland proton-autogen --ux
+
+SDL varsayılan olarak en uygun arka ucu kendisi seçer.
+Bu değişkenler uyumluluk testi ve sorun giderme içindir.

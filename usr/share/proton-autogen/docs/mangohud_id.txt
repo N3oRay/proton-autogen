@@ -1,0 +1,37 @@
+legacy_layout=0
+
+### TAMPILAN MINIMAL ###
+
+fps                 # FPS
+frame_timing        # Waktu bingkai / kelancaran
+frametime_color=00FF00
+vsync=0
+gpu_stats           # Statistik GPU
+cpu_stats           # Statistik CPU
+cpu_temp=1          # Suhu CPU
+cpu_temp_color=00FF00,FFFF00,FF0000
+ram                 # Pemakaian RAM
+gamemode            # Status GameMode
+hud_compact         # Tampilan ringkas
+
+fps_limit_method=early
+toggle_fps_limit=Shift_L+F1  # Nyalakan/matikan pembatas FPS
+
+network=enp4s0      # Jaringan Ethernet
+vram                # Pemakaian VRAM
+
+vram_color=AD64C1
+gpu_color=55AAFF
+cpu_color=FFAA33
+ram_color=66DD66
+
+position=top-left
+toggle_hud=Shift_L+F12       # Tampilkan/sembunyikan HUD
+background_alpha=0.15        # Transparansi latar
+font_size=12
+
+gpu_temp=1                   # Suhu GPU
+gpu_temp_color=00FF00,FFFF00,FF0000
+
+# Aplikasi yang dikecualikan dari HUD
+blacklist=protonplus,lsfg-vk-ui,bazzar,gnome-calculator,pamac-manager,lact,ghb,bitwig-studio,ptyxis,yumex
