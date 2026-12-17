@@ -213,9 +213,10 @@ Supported locations:
 
 ### Optional
 
-- GameMode - MangoHud - GameScope
-- Proton-CachyOS / GE-Proton
-- ProtonUp-Qt
+- [ProtonPlus](https://github.com/Vysp3r/ProtonPlus)
+- [GameMode](https://github.com/FeralInteractive/gamemode) - [MangoHud](https://github.com/flightlessmango/MangoHud) - [GameScope](https://github.com/ValveSoftware/gamescope)
+- [Proton-CachyOS](https://github.com/CachyOS/proton-cachyos) / [GE-Proton](https://github.com/GloriousEggroll/proton-ge-custom)
+- [ProtonUp-Qt](https://github.com/DavidoTek/ProtonUp-Qt)
 
 ```bash
 sudo apt install gamemode mangohud
