@@ -25,6 +25,7 @@ from proton_autogen.ux.dashboard_addux import DashboardAddUxMixin, register_addu
 from proton_autogen.ux.dashboard_proton_update import DashboardProtonUpdateMixin, register_proton_update_action
 from proton_autogen.ux.dashboard_steam import DashboardSteamMixin, register_steam_action
 from proton_autogen.ux.dashboard_bottles import DashboardBottlesMixin
+from proton_autogen.ux.dashboard_welcome import DashboardWelcomeMixin
 
 from proton_autogen.ux.themes import (
     load_saved_theme, save_theme, AVAILABLE_THEMES, DEFAULT_THEME,
@@ -46,7 +47,7 @@ from proton_autogen.backend import list_programs_ux
 # -----------------------------
 # MAIN WINDOW
 # -----------------------------
-class Dashboard(DashboardMiniMixin, DashboardUIMixin, DashboardDialogsMixin, DashboardActionsMixin, DashboardMangoHudMixin, DashboardCreateShortcutMixin, DashboardSettingsMixin, DashboardShortcutsMixin, DashboardSavesMixin, DashboardImportMixin, DashboardRunningMixin, DashboardDropMixin, DashboardAddUxMixin, DashboardProtonUpdateMixin, DashboardSteamMixin, DashboardBottlesMixin, Gtk.ApplicationWindow):
+class Dashboard(DashboardMiniMixin, DashboardUIMixin, DashboardDialogsMixin, DashboardActionsMixin, DashboardMangoHudMixin, DashboardCreateShortcutMixin, DashboardSettingsMixin, DashboardShortcutsMixin, DashboardSavesMixin, DashboardImportMixin, DashboardRunningMixin, DashboardDropMixin, DashboardAddUxMixin, DashboardProtonUpdateMixin, DashboardSteamMixin, DashboardBottlesMixin, DashboardWelcomeMixin, Gtk.ApplicationWindow):
     SHOW_ADD_BUTTON = True
     SHOW_IMPORT_BUTTON = True
     SHOW_REFRESH_BUTTON = True
@@ -382,6 +383,9 @@ class Dashboard(DashboardMiniMixin, DashboardUIMixin, DashboardDialogsMixin, Das
             if self.games else tr("no_apps_found")
         )
         self.status.add_css_class("label-bottom")
+
+        # Dernières sessions de jeu (une seule fois par lancement)
+        self._show_welcome_toast()
 
         # `proton-autogen addux` : ouvre l'éditeur du jeu demandé (si besoin)
         self._addux_after_load()

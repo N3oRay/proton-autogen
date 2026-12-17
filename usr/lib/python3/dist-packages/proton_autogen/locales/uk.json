@@ -203,6 +203,7 @@
   "favorite": "Вибране",
   "favorites": "Вибране",
   "recently_played": "Нещодавно запущені",
+  "welcome_last_sessions": "Останні сесії",
   "playtime": "Час гри",
   "remove_from_library": "Вилучити гру з бібліотеки",
   "export_lutris": "Експортувати до Lutris (.yml)",

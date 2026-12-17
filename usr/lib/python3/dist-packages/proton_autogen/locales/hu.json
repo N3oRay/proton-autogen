@@ -203,6 +203,7 @@
   "favorite": "Kedvenc",
   "favorites": "Kedvencek",
   "recently_played": "Nemrég játszott",
+  "welcome_last_sessions": "Legutóbbi munkamenetek",
   "playtime": "Játékidő",
   "remove_from_library": "Játék eltávolítása a könyvtárból",
   "export_lutris": "Exportálás Lutrisba (.yml)",

@@ -203,6 +203,7 @@
   "favorite": "お気に入り",
   "favorites": "お気に入り",
   "recently_played": "最近プレイしたゲーム",
+  "welcome_last_sessions": "最近のセッション",
   "playtime": "プレイ時間",
   "remove_from_library": "ゲームをライブラリから削除",
   "export_lutris": "Lutrisへエクスポート（.yml）",

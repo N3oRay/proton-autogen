@@ -203,6 +203,7 @@
   "favorite": "รายการโปรด",
   "favorites": "รายการโปรด",
   "recently_played": "เล่นล่าสุด",
+  "welcome_last_sessions": "เซสชันล่าสุด",
   "playtime": "เวลาเล่น",
   "remove_from_library": "นำเกมออกจากคลัง",
   "export_lutris": "ส่งออกไปยัง Lutris (.yml)",

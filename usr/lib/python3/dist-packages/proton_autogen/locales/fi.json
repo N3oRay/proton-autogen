@@ -203,6 +203,7 @@
   "favorite": "Suosikki",
   "favorites": "Suosikit",
   "recently_played": "Äskettäin pelatut",
+  "welcome_last_sessions": "Viimeisimmät pelikerrat",
   "playtime": "Pelien peliaika",
   "remove_from_library": "Poista peli kirjastosta",
   "export_lutris": "Vie Lutris (.yml)",

@@ -203,6 +203,7 @@
   "favorite": "Favorite",
   "favorites": "Favorites",
   "recently_played": "Recently played",
+  "welcome_last_sessions": "Last sessions",
   "playtime": "Play time",
   "remove_from_library": "Remove game from library",
   "export_lutris": "Export Lutris (.yml)",

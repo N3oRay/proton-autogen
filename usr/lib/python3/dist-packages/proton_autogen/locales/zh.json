@@ -203,6 +203,7 @@
   "favorite": "收藏",
   "favorites": "收藏夹",
   "recently_played": "最近运行",
+  "welcome_last_sessions": "最近的会话",
   "playtime": "游戏时间",
   "remove_from_library": "从库中移除游戏",
   "export_lutris": "导出到 Lutris（.yml）",

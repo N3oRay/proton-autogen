@@ -203,6 +203,7 @@
   "favorite": "Αγαπημένο",
   "favorites": "Αγαπημένα",
   "recently_played": "Πρόσφατα παιγμένα",
+  "welcome_last_sessions": "Τελευταίες συνεδρίες",
   "playtime": "Χρόνος παιχνιδιού",
   "remove_from_library": "Αφαίρεση παιχνιδιού από τη βιβλιοθήκη",
   "export_lutris": "Εξαγωγή Lutris (.yml)",

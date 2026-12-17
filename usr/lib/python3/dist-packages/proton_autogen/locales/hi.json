@@ -203,6 +203,7 @@
   "favorite": "पसंदीदा",
   "favorites": "पसंदीदा",
   "recently_played": "हाल ही में खेले गए",
+  "welcome_last_sessions": "हाल के सत्र",
   "playtime": "खेलने का समय",
   "remove_from_library": "गेम को लाइब्रेरी से हटाएँ",
   "export_lutris": "Lutris में निर्यात करें (.yml)",

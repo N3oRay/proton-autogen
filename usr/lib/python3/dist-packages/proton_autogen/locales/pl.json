@@ -203,6 +203,7 @@
   "favorite": "Ulubione",
   "favorites": "Ulubione",
   "recently_played": "Ostatnio uruchamiane",
+  "welcome_last_sessions": "Ostatnie sesje",
   "playtime": "Czas gry",
   "remove_from_library": "Usuń grę z biblioteki",
   "export_lutris": "Eksportuj do Lutris (.yml)",

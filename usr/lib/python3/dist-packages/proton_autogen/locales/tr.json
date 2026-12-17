@@ -203,6 +203,7 @@
   "favorite": "Favori",
   "favorites": "Favoriler",
   "recently_played": "Son oynananlar",
+  "welcome_last_sessions": "Son oturumlar",
   "playtime": "Oynama süresi",
   "remove_from_library": "Oyunu kütüphaneden kaldır",
   "export_lutris": "Lutris'e aktar (.yml)",

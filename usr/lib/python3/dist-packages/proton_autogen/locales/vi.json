@@ -203,6 +203,7 @@
   "favorite": "Yêu thích",
   "favorites": "Mục yêu thích",
   "recently_played": "Chơi gần đây",
+  "welcome_last_sessions": "Phiên gần đây",
   "playtime": "Thời gian chơi",
   "remove_from_library": "Xóa trò chơi khỏi thư viện",
   "export_lutris": "Xuất sang Lutris (.yml)",

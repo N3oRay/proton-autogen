@@ -203,6 +203,7 @@
   "favorite": "Favoriet",
   "favorites": "Favorieten",
   "recently_played": "Recent gespeeld",
+  "welcome_last_sessions": "Laatste sessies",
   "playtime": "Speeltijd",
   "remove_from_library": "Spel uit bibliotheek verwijderen",
   "export_lutris": "Exporteren naar Lutris (.yml)",

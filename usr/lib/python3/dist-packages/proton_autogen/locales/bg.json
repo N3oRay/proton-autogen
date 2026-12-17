@@ -203,6 +203,7 @@
   "favorite": "Любима",
   "favorites": "Любими",
   "recently_played": "Последно играни",
+  "welcome_last_sessions": "Последни сесии",
   "playtime": "Време на игра",
   "remove_from_library": "Премахни играта от библиотеката",
   "export_lutris": "Експортирай към Lutris (.yml)",

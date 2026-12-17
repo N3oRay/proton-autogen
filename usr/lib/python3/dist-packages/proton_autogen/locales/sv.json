@@ -203,6 +203,7 @@
   "favorite": "Favorit",
   "favorites": "Favoriter",
   "recently_played": "Nyligen spelade",
+  "welcome_last_sessions": "Senaste sessionerna",
   "playtime": "Speltid",
   "remove_from_library": "Ta bort spelet från biblioteket",
   "export_lutris": "Exportera till Lutris (.yml)",

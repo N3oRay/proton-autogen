@@ -203,6 +203,7 @@
   "favorite": "Oblíbené",
   "favorites": "Oblíbené",
   "recently_played": "Nedávno hrané",
+  "welcome_last_sessions": "Poslední relace",
   "playtime": "Doba hraní",
   "remove_from_library": "Odebrat hru z knihovny",
   "export_lutris": "Export do Lutris (.yml)",
