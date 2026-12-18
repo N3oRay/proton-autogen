@@ -31,7 +31,7 @@ def _migrate_legacy_config():
 _migrate_legacy_config()
 
 DEFAULT_THEME = "fluent"
-AVAILABLE_THEMES = ["fluent", "ia_green", "gta", "adwaita", "ia", "pro", "kawaii", "hellokit", "cute", "dark", "sky", "Breeze", "KDE", "ironman", "ironpro", "cyberpunk", "cyberpunk2", "cyberpunk3", "ironwood", "system", "system-logo"]
+AVAILABLE_THEMES = ["fluent", "ia_green", "gta", "adwaita", "ia", "pro", "kawaii", "hellokit", "cute", "dark", "sky", "Breeze", "KDE", "ironman", "ironpro", "cyberpunk", "cyberpunk2", "cyberpunk3", "ironwood", "system", "system-logo", "xmas"]
 
 # Taille par défaut de la fenêtre principale au tout premier lancement
 # (avant toute sauvegarde), ou quand remember_window_size = false.
@@ -111,6 +111,7 @@ BACKGROUND_THEMES = {
             "ironwood": "logo-ironman2.jpg",
             "system": None,
             "system-logo": "logo-system.jpg",
+            "xmas": "logo-xmas.jpg",
 
         }
 base = os.path.dirname(__file__)
@@ -137,6 +138,7 @@ STYLE_CSS = {
             "ironwood": os.path.join(base, "assets", "style-ironman.css"),
             "system": os.path.join(base, "assets", "style-system.css"),
             "system-logo": os.path.join(base, "assets", "style-system.css"),
+            "xmas": os.path.join(base, "assets", "style-xmas.css"),
         }
 
 def load_saved_theme() -> str:
