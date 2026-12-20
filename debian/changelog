@@ -1,6 +1,15 @@
-proton-autogen (3.4.8) noble; urgency=medium
+proton-autogen (3.5.0) noble; urgency=medium
 
   * Thanks to all users and contributors for their continued support, feedback and bug reports.
+
+  * Added comprehensive Steam integration with automatic game detection.
+  * Added automatic Steam compatibility prefix identification.
+  * Improved Steam game library management and integration.
+  * Added dedicated Steam application icons and improved game identification.
+  * Improved Steam documentation and multilingual support.
+  * Added Steam badges to the game library.
+  * Improved compatibility with Steam applications and game entries.
+  * Added an htop-like performance monitoring dialog accessible from the CPU icon.
   * Turkish, Indonesian, Czech and Swedish translations and documentation.
   * Added Steam integration with automatic game detection and prefix identification.
   * Added the ability to export games to Bottles and Lutris.
@@ -83,4 +92,4 @@ proton-autogen (3.4.8) noble; urgency=medium
   * Strengthened package build workflows and release reliability.
   * General backend, UX, performance, configuration handling and code maintainability improvements.
 
- -- N3oray <n3oray77@gmail.com>  Tue, 24 Nov 2026 14:34:00 +0100
+ -- N3oray <n3oray77@gmail.com>  Sun, 20 Dec 2026 21:55:00 +0100

@@ -1,7 +1,7 @@
 %define __python /usr/bin/python3
 
 Name:           proton-autogen
-Version:        3.4.8
+Version:        3.5.0
 Release:        1%{?dist}
 Summary:        Automatic Proton/Wine launcher for Windows executables
 
@@ -125,6 +125,20 @@ PYTHONPATH="%{buildroot}%{python3_sitelib}:$PYTHONPATH" %{buildroot}%{_bindir}/%
 %{_mandir}/man1/%{name}.1.gz
 
 %changelog
+* Sun Dec 20 2026 N3oRay <n3oray77@gmail.com> - 3.5.0-1
+- Added an htop-like performance monitoring dialog accessible from the CPU icon.
+- Added a welcome notification displaying recent game play sessions.
+- Added a seasonal Christmas and New Year theme.
+- Added a YouTube link to the About dialog.
+- Added comprehensive Steam integration with automatic game detection.
+- Added automatic Steam compatibility prefix identification.
+- Improved Steam game library management and integration.
+- Added dedicated Steam application icons and improved game identification.
+- Improved Steam documentation and multilingual support.
+- Added Steam badges to the game library.
+- Improved compatibility with Steam applications and game entries.
+- Added an htop-like performance monitoring dialog accessible from the CPU icon.
+
 * Tue Nov 24 2026 N3oRay <n3oray77@gmail.com> - 3.4.8-1
 - ❤️ Support ProtonPlus
 - Support: ProtonPlus and help us keep the project growing! Every contribution makes a difference.
