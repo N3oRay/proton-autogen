@@ -142,8 +142,17 @@ class DashboardUIMixin:
         self.stats_label.add_css_class("home-label")
 
 
+        # L'icône CPU ouvre la fenêtre « Performances » (bouton : clavier + survol natifs)
+        self.cpu_button = Gtk.Button()
+        self.cpu_button.set_child(self.cpu_icon)
+        self.cpu_button.set_has_frame(False)
+        self.cpu_button.add_css_class("cpu-button")
+        self.cpu_button.set_valign(Gtk.Align.CENTER)
+        self.cpu_button.set_tooltip_text(tr("dialog_title_performance") or "Performance")
+        self.cpu_button.connect("clicked", lambda _btn: self.show_performance_dialog())
+
         stats_box.append(self.stats_label)
-        stats_box.append(self.cpu_icon)
+        stats_box.append(self.cpu_button)
 
         root.append(stats_box)
 
