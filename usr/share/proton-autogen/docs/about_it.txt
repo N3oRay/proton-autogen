@@ -28,6 +28,12 @@ MIT
 REPOSITORY
 ────────────────────────
 https://github.com/N3oRay/proton-autogen
+
+────────────────────────
+YOUTUBE
+────────────────────────
+https://www.youtube.com/@N3oray
+
 ────────────────────────
 PPA
 ────────────────────────

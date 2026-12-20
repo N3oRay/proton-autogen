@@ -5,6 +5,7 @@ gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk, Gdk
 
 from proton_autogen.ux.color_label import insert_colored_text, insert_sensor_text, insert_about_text
+from proton_autogen.ux.clickable_links import enable_links
 from proton_autogen.core import get_about_text, get_about_proton_text
 from proton_autogen.info import get_help_text, get_mangohud_model_text
 from proton_autogen.ux.widgets.sensor import get_sensors_text, get_mangohud_advice
@@ -81,6 +82,7 @@ class DashboardDialogsMixin:
     def show_about_dialog(self):
         scroll, textview = self._build_text_view()
         insert_about_text(textview.get_buffer(), get_about_text())
+        enable_links(textview)
         self.build_dialog(tr("dialog_title_about"), scroll, width=700, height=750)
 
     # -------------------------

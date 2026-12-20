@@ -248,7 +248,29 @@ def parse_line(line: str, profile: str) -> Line:
 
 def parse_lines(text: str, profile: str) -> List[Line]:
     """Spans de chaque ligne de `text` (mêmes coupures que str.splitlines)."""
-    return [parse_line(line, profile) for line in text.splitlines()]
+    raw = text.splitlines()
+    lines = [parse_line(line, profile) for line in raw]
+    if profile == "about":
+        _mark_about_sections(raw, lines)
+    return lines
+
+
+def _is_separator_line(line: str) -> bool:
+    stripped = line.strip()
+    return bool(stripped) and set(stripped) <= _SEPARATOR_CHARS
+
+
+def _mark_about_sections(raw: List[str], lines: List[Line]) -> None:
+    """Titre de section = ligne encadrée par deux séparateurs, quelle que soit la langue.
+
+    La liste _ABOUT_SECTIONS ne connaissait que les titres français : dans les autres
+    langues (HIGHLIGHTS, AUTHOR...) seule « PPA » était mise en forme.
+    """
+    for i in range(1, len(raw) - 1):
+        if raw[i].strip() and not _is_separator_line(raw[i]) \
+                and _is_separator_line(raw[i - 1]) and _is_separator_line(raw[i + 1]) \
+                and all(span.style in (None, "text") for span in lines[i]):
+            lines[i] = [Span(raw[i], "section")]
 
 
 def styles_used(profile: str) -> frozenset:
